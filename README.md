@@ -1,29 +1,73 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="logo/digitalizeme-logo-on-dark.png">
+    <img src="logo/digitalizeme-logo.png" alt="digitalizeMe" width="420">
+  </picture>
+</p>
+
 # digitalizeMe website
 
-One-page site for digitalizeMe. Plain HTML, CSS and JavaScript in `index.html`, with no build step.
+The website for digitalizeMe, which builds websites for Joburg businesses from R5000 for up to 5 pages.
 
-## Run it
+It's one page of plain HTML, CSS and JavaScript, with no build step and nothing to install.
 
-Open `index.html` in a browser.
+## What's on the page
 
-## Put it live
+- **Live sample:** visitors type a business name, pick a trade and watch a sample site build itself in 3D.
+- **Build yours, see the price:** visitors choose pages and extras, add their logo, photos, text and colour, and see a preview and running estimate. They can also add custom requests, which are quoted individually.
+- **How it works:** a scroll-driven story from sketch to live site.
+- **Questions and contact details.**
 
-Upload `index.html` to any static host, or to the web root of the domain. The only outside request is to Google Fonts.
+Visitors can pause the motion, and it stays off for anyone whose device is set to reduce motion.
 
-## Colours
+## View it
 
-The whole site takes its colours from `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line at the top of `index.html`.
+Download the repository and open `index.html` in a browser.
 
-## Common changes
+## Put it live with GitHub Pages
 
-| Change | Where |
+1. Go to **Settings > Pages**.
+2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
+3. To use your own domain, add it under **Custom domain** on the same page and follow GitHub's DNS steps.
+
+Any other static host works too. Upload `index.html` to the web root.
+
+## Change things
+
+Everything is in `index.html`.
+
+| To change | Look for |
 |---|---|
-| Starting price | Search `index.html` for `R5000`, and change `PRICES.base` |
-| Extra pages, extras and their prices | `PRICES`, `PAGES` and `EXTRAS` in the script, under "Build yours" |
-| Phone number | Search for `073 038 7838` and `+27730387838` |
-| Email address | Search for `jonboyle1982@gmail.com` |
-| Sample trades in the preview | The `trades` list in the script at the bottom |
+| Starting price, pages included, price per extra page | `PRICES` in the script, then search for `R5000` to update the wording |
+| Extras and their prices | `EXTRAS` in the script |
+| Pages visitors can choose | `PAGES` in the script. A new page also needs an entry in `VIEWS` |
+| Maximum number of custom requests | `MAXASK` in the script |
+| Sample businesses | `trades` in the script |
+| Site colours | `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line |
+| Phone number | `073 038 7838` and `+27730387838` |
+| Email address | `jonboyle1982@gmail.com` |
 
-The "Email this to Jon" button opens the visitor's own email app. Email links can't carry attachments, so visitors attach their logo and photos themselves. Words and choices are remembered in the visitor's own browser; pictures are not kept, and nothing is sent to a server.
+## How enquiries arrive
 
-Logo files are in `logo/`.
+**Email this to Jon** opens the visitor's own email app with their choices filled in. There is no server or database.
+
+- Email links can't carry attachments, so visitors are reminded to attach their logo and photos.
+- Text and choices are remembered in the visitor's own browser. Pictures are not kept.
+- The price shown is an estimate. Hosting, the domain and custom requests are quoted separately.
+
+The only outside request the page makes is to Google Fonts.
+
+## Logo files
+
+| File in `logo/` | Use it for |
+|---|---|
+| `digitalizeme-logo` (SVG, PNG) | White or light backgrounds |
+| `digitalizeme-logo-on-dark` (SVG, PNG) | Dark backgrounds |
+| `digitalizeme-logo-black`, `digitalizeme-logo-white` (SVG) | One-colour printing |
+| `digitalizeme-icon` (SVG, PNG) | Profile pictures and app icons |
+
+Use the SVG for print and the PNG for social media.
+
+## Contact
+
+Jon: 073 038 7838, jonboyle1982@gmail.com

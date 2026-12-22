@@ -192,6 +192,16 @@ section{padding-block:clamp(64px,9vw,128px)}
 .ex i{width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #5C628A}
 .ex input:checked+span{box-shadow:inset 0 0 0 2.5px var(--strong)}
 .ex input:checked+span i{background:var(--strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover;box-shadow:none}
+.ask{display:flex;gap:10px;margin-top:-8px}.ask input{flex:1}.ask .btn{flex:none;min-height:50px;padding:8px 22px;background:var(--strong);color:#fff}.ask .btn:hover{background:var(--dark)}
+.asks{list-style:none;margin:0;padding:0;display:grid;gap:9px}.asks:empty{display:none}
+.asks li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 7px 7px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #C3C8E2;font-weight:500;line-height:1.35}
+.asks li span{overflow-wrap:anywhere}.asks button{flex:none;min-height:44px;padding:4px 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px/1.2 'Instrument Sans',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.sum li.q span:last-child{color:var(--accent)}.sum li span:first-child{overflow-wrap:anywhere}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+@keyframes drift{50%{transform:translateY(-7px)}}
+.pv.mv .hh p,.pv.mv .hh .go,.pv.mv .tt,.pv.mv .g3>div,.pv.mv .rows>div{animation:rise .7s var(--ease) backwards}
+.pv.mv .hh p+p{animation-delay:.12s}.pv.mv .hh .go{animation:rise .7s var(--ease) .24s backwards,drift 3.2s ease-in-out 1s infinite}
+.pv.mv .g3>div:nth-child(2),.pv.mv .rows>div:nth-child(2){animation-delay:.12s}.pv.mv .g3>div:nth-child(n+3),.pv.mv .rows>div:nth-child(n+3){animation-delay:.24s}
 .link{min-height:44px;padding:6px 14px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 16px/1.2 'Instrument Sans',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 
 .side{display:grid;gap:18px;align-content:start}
@@ -269,6 +279,12 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div class="pick" id="pgs"></div>
 </fieldset>
 <fieldset><legend>Extras</legend><div class="ex" id="exs"></div></fieldset>
+<fieldset><legend>Something else?</legend>
+<label class="f" for="b-ask" style="margin-top:-8px"><span>Custom requests <small>Each one is priced individually</small></span></label>
+<div class="ask"><input type="text" id="b-ask" maxlength="120" placeholder="A quote calculator, a members' area..."><button type="button" class="btn" id="b-add">Add</button></div>
+<ul class="asks" id="asks" aria-label="Your custom requests"></ul>
+<p class="hint" id="askmsg" role="status"></p>
+</fieldset>
 <div><button type="button" class="link" id="b-reset" style="margin-left:-14px">Start over</button></div>
 <div class="mini"><span>Estimate <b id="total2"></b></span><a class="btn" href="#preview">See preview</a></div>
 </form>
@@ -277,7 +293,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div class="pv" id="pv"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="b-url"></div></div><div class="scr" id="scr" tabindex="0" role="region" aria-label="Preview of your website"></div></div>
 <div class="sum">
 <ul id="lines"></ul>
-<div class="tot"><span>Estimated once-off price</span><b id="total" aria-live="polite"></b></div>
+<div class="tot"><span id="totlab">Estimated once-off price</span><b id="total" aria-live="polite"></b></div>
 <div class="acts"><button type="button" class="btn" id="send">Email this to Jon</button><button type="button" class="link" id="copy">Copy the details</button></div>
 <p id="sent" role="status">Hosting and the domain are quoted separately. Jon confirms a fixed price before any work starts.</p>
 </div>
@@ -532,14 +548,15 @@ const EXTRAS = [
   ['logo','Logo design','If you don\'t have one yet',1500],
   ['words','I write the words','You talk, I turn it into text',1200],
   ['wa','WhatsApp button','Opens a chat with you',250],
-  ['google','Google listing','So you show up on the map',600]
+  ['google','Google listing','So you show up on the map',600],
+  ['anim','Animations','Moving graphics and scroll effects, like this site',1500]
 ];
 const COLOURS = ['#0B62E0','#3B2117','#0B3C49','#B3124E','#5A3FA0','#1E6B3C','#F2A541','#0C1418'];
 /* ------------------------------------------------------------------ */
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const rand = n => 'R' + String(n).replace(/\B(?=(\d{3})+$)/g, n > 9999 ? ' ' : '');
 const files = {logo:null, main:null, gal:[]};
-let base = 'Café', view = 'Home', colour = '#3B2117';
+let asks = [], base = 'Café', view = 'Home', colour = '#3B2117';
 $('sw').innerHTML = COLOURS.map(c => `<label style="--s:${c}"><input type="radio" name="col" value="${c}" aria-label="Colour ${c}"><i></i></label>`).join('') + `<input type="color" id="b-col" aria-label="Choose your own colour">`;
 $('pgs').innerHTML = PAGES.map((p,i) => `<label><input type="checkbox" id="p-${p}" ${i<5?'checked':''} ${i?'':'disabled'}><span>${p}</span></label>`).join('');
 $('exs').innerHTML = EXTRAS.map(([k,n,d,p]) => `<label><input type="checkbox" id="x-${k}"><span><i></i><b>${n}</b><em>+ ${rand(p)}</em><small>${d}</small></span></label>`).join('');
@@ -583,7 +600,9 @@ function show() {
   $('scr').innerHTML = `<div class="ph-nav">${files.logo?`<img src="${files.logo}" alt="Your logo">`:`<b>${esc(s.name)}</b>`}<div>${tabs.map(p => `<button type="button" data-p="${p}"${p===view?' aria-current="page"':''}>${p}</button>`).join('')}</div></div>${VIEWS[view](s)}`;
   pv.querySelector('.wa')?.remove();
   if (s.has('wa')) pv.append(Object.assign(document.createElement('span'), {className:'wa', textContent:'WhatsApp us'}));
-  $('lines').innerHTML = s.lines.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('');
+  $('lines').innerHTML = s.lines.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('') + asks.map(a => `<li class="q"><span>${esc(a)}</span><span>To be quoted</span></li>`).join('');
+  $('totlab').textContent = asks.length ? 'Estimated once-off price, before custom requests' : 'Estimated once-off price';
+  pv.classList.toggle('mv', s.has('anim') && playing);
   $('total').textContent = $('total2').textContent = rand(s.total);
   const left = PRICES.pagesIncluded - s.pages.length;
   $('pgcount').textContent = left > 0 ? `${s.pages.length} of ${PRICES.pagesIncluded} included pages used.` : left === 0 ? `All ${PRICES.pagesIncluded} included pages used. More are ${rand(PRICES.extraPage)} each.` : `${-left} more than the ${PRICES.pagesIncluded} included, at ${rand(PRICES.extraPage)} each.`;
@@ -592,12 +611,24 @@ function show() {
 }
 function hints() { const t = trades[base]; $('b-name').placeholder = t.ph; $('b-head').placeholder = t.head; $('b-list').placeholder = t.list.join('\n'); $('b-text').placeholder = 'Who you are, where you are and why people choose you'; }
 
+/* Custom requests: no price here, Jon quotes each one */
+const MAXASK = 6;
+function listAsks() { $('asks').innerHTML = asks.map((a,i) => `<li><span>${esc(a)}</span><button type="button" data-i="${i}" aria-label="Remove: ${esc(a)}">Remove</button></li>`).join(''); }
+function addAsk() {
+  const v = $('b-ask').value.trim(); if (!v) { $('b-ask').focus(); return; }
+  if (asks.length >= MAXASK) { $('askmsg').textContent = `That's ${MAXASK} already. Put the rest in your email to Jon.`; return; }
+  asks.push(v); $('b-ask').value = ''; $('askmsg').textContent = 'Added. Jon will quote it separately.'; listAsks(); show(); save();
+}
+$('b-add').addEventListener('click', () => { addAsk(); $('b-ask').focus(); });
+$('b-ask').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addAsk(); } });
+$('asks').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; asks.splice(+b.dataset.i,1); $('askmsg').textContent = 'Removed.'; listAsks(); show(); save(); $('b-ask').focus(); });
+
 /* Remember words and choices on this device only. Pictures are not kept. */
 const TEXT = ['b-name','b-head','b-text','b-list','b-tel'], TICKS = [...PAGES.map(p => 'p-'+p), ...EXTRAS.map(e => 'x-'+e[0])];
-function save() { try { localStorage.setItem('digitalizeme-build', JSON.stringify({base, colour, t:TEXT.map(i => $(i).value), k:TICKS.filter(i => $(i).checked)})); } catch {} }
+function save() { try { localStorage.setItem('digitalizeme-build', JSON.stringify({base, colour, asks, t:TEXT.map(i => $(i).value), k:TICKS.filter(i => $(i).checked)})); } catch {} }
 function load() { try { const d = JSON.parse(localStorage.getItem('digitalizeme-build')); if (!d) return;
   if (trades[d.base]) base = d.base; if (/^#[0-9a-f]{6}$/i.test(d.colour)) colour = d.colour;
-  TEXT.forEach((i,n) => $(i).value = d.t[n]||''); TICKS.forEach(i => $(i).checked = i === 'p-Home' || d.k.includes(i)); } catch {} }
+  TEXT.forEach((i,n) => $(i).value = d.t[n]||''); TICKS.forEach(i => $(i).checked = i === 'p-Home' || d.k.includes(i)); if (Array.isArray(d.asks)) asks = d.asks.filter(a => typeof a === 'string').slice(0,MAXASK); listAsks(); } catch {} }
 
 function picture(file) { // resolves to a local link once the browser proves it can draw the picture
   return new Promise((ok,no) => {
@@ -626,7 +657,7 @@ $('f-gal').addEventListener('change', e => take('gal', e.target, $('u-gal'), tru
 
 $('mk').addEventListener('submit', e => e.preventDefault());
 $('mk').addEventListener('input', e => {
-  const el = e.target; if (el.type === 'file') return;
+  const el = e.target; if (el.type === 'file' || el.id === 'b-ask') return;
   if (el.name === 'col' || el.id === 'b-col') colour = el.value;
   else if (el.type === 'checkbox' && el.checked) view = {'x-shop':'Shop','x-book':'Book'}[el.id] || (el.id.startsWith('p-') ? el.id.slice(2) : view);
   else if (el.id === 'b-list' && view !== 'Services') view = 'Home';
@@ -637,18 +668,21 @@ for (const [id,ph] of [['v-pc',false],['v-ph',true]]) $(id).addEventListener('cl
 $('b-reset').addEventListener('click', () => {
   [files.logo, files.main, ...files.gal].forEach(u => u && URL.revokeObjectURL(u)); files.logo = files.main = null; files.gal = [];
   [['u-logo','Logo','PNG, JPG or SVG'],['u-main','Main photo','For the top'],['u-gal','Gallery','Up to 6 photos']].forEach(([i,a,b]) => { $(i).classList.remove('has'); $(i).querySelector('span').textContent = a; $(i).querySelector('small').textContent = b; });
-  $('mk').reset(); view = 'Home'; colour = '#3B2117'; base = 'Café'; $('upmsg').textContent = ''; hints(); show(); try { localStorage.removeItem('digitalizeme-build'); } catch {}
+  $('mk').reset(); asks = []; listAsks(); $('askmsg').textContent = ''; view = 'Home'; colour = '#3B2117'; base = 'Café'; $('upmsg').textContent = ''; hints(); show(); try { localStorage.removeItem('digitalizeme-build'); } catch {}
 });
+const addPending = () => { if ($('b-ask').value.trim()) addAsk(); }; // typed but not added yet
 function brief() {
   const s = read(), v = id => $(id).value.trim(), pics = [files.logo&&'logo', files.main&&'main photo', files.gal.length&&`${files.gal.length} gallery photo(s)`].filter(Boolean);
-  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Phone: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
+  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Phone: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
 }
 const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos, because email links can\'t carry them.' : '';
 $('send').addEventListener('click', () => {
+  addPending();
   $('sent').textContent = 'Your email app should open with everything filled in. If it doesn\'t, copy the details and send them to jonboyle1982@gmail.com.' + picsNote();
   location.href = `mailto:jonboyle1982@gmail.com?subject=${encodeURIComponent('Website for '+($('b-name').value.trim()||'my business'))}&body=${encodeURIComponent(brief())}`;
 });
 $('copy').addEventListener('click', async () => {
+  addPending();
   try { await navigator.clipboard.writeText(brief()); $('sent').textContent = 'Copied. Paste it into an email or a message to Jon.' + picsNote(); }
   catch { $('sent').textContent = 'Copying is blocked in this browser. Use the email button, or call 073 038 7838.'; }
 });
@@ -662,7 +696,7 @@ load(); hints(); show();
 function setMotion(on) {
   playing = on; document.documentElement.classList.toggle('still', !on);
   $('pause').textContent = on ? 'Pause motion' : 'Play motion';
-  scrolled(); wake();
+  scrolled(); wake(); $('pv').classList.toggle('mv', on && $('x-anim').checked);
 }
 $('pause').addEventListener('click', () => setMotion(!playing));
 calm.addEventListener('change', () => setMotion(!calm.matches));
