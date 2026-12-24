@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-ZA"><head><meta charset="utf-8">
+<title>Otter &amp; Elbow, a sample site by digitalizeMe</title>
+<meta property="og:title" content="A sample plumber website">
+<meta property="og:description" content="Tap the house to see it work. Built by digitalizeMe. The business is made up.">
+<meta property="og:image" content="https://digitalizeme.co.za/images/sample-plumber.jpg">
+<meta name="claude:search" content="A sample five-page website for a made-up plumbing business, built by digitalizeMe to show customers what they could get. Visitors tap a room in an illustrated cutaway house to see what to do about a leak, then browse services, sample prices, an about page and a contact form. Bright yellow, tomato red and white, with a cartoon otter in the bath. A plumber website demo or template.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="A sample plumber website by digitalizeMe. The business is made up.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Gabarito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--sun:#ffcf3f;--ink:#1d2424;--red:#d43f22;--deep:#a92c14;--tile:#fff;--copper:#c4703c;--water:#1b8fc4;--soft:#fff3cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:21px;line-height:1.2}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.white{background:var(--tile)}.red{background:var(--deep);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 22px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:700 17px Figtree,sans-serif;text-decoration:none;cursor:pointer}
+.btn.r{background:var(--deep)}.btn.w{background:#fff;color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}.btn.w:hover{filter:brightness(.94)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.red :focus-visible,.demo :focus-visible,footer :focus-visible{outline-color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:#4c5352}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<style>
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:center;align-items:center;text-align:center}
+.demo button{background:none;border:0;color:var(--sun);font:700 14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;min-height:32px;padding:4px}
+header{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:3px solid var(--ink)}
+header .in{display:flex;align-items:center;gap:8px 24px;padding:8px max(5vw,16px);max-width:none;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 23px/1 Gabarito,sans-serif;text-decoration:none;margin-right:auto;min-height:44px}
+.logo svg{width:44px;height:44px;flex:none}
+nav{display:flex;gap:2px}
+nav a{padding:10px 12px;min-height:44px;font-weight:700;text-decoration:none;border-radius:10px}
+nav a:hover{background:#ffe07f}nav a[aria-current]{background:var(--ink);color:#fff}
+@media(max-width:820px){nav{order:3;width:100%;justify-content:space-between}nav a{padding:10px 7px;font-size:15px}header .btn{min-height:44px;padding:8px 16px}}
+@media(max-width:390px){.logo{font-size:19px}nav a{padding:10px 5px;font-size:14px}}
+</style>
+<div class="demo"><span>Sample site by digitalizeMe. Otter &amp; Elbow is a made-up business.</span><button id="d-top" data-demo>Get a site like this</button></div>
+<header><div class="in">
+<a class="logo" href="#home"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="6.500" cy="19" r="4" fill="#5b3822"/><circle cx="41.500" cy="19" r="4" fill="#5b3822"/><path d="M24 8c12 0 19 7 19 17 0 9-7 15-19 15S5 34 5 25C5 15 12 8 24 8z" fill="#7d5033"/><path d="M24 23c10 0 16 4 16 9 0 6-8 9-16 9S8 38 8 32c0-5 6-9 16-9z" fill="#f0d9bd"/><circle cx="14" cy="20" r="2.400" fill="#1d2424"/><circle cx="34" cy="20" r="2.400" fill="#1d2424"/><path d="M18 24c0-3 12-3 12 0 0 2-4 5-6 5s-6-3-6-5z" fill="#1d2424"/><path d="M24 29v3m0 0c-2 3-6 2-7 0m7 0c2 3 6 2 7 0M13 31 1 29m12 5L2 37m33-6 12-2m-12 5 11 3" stroke="#1d2424" stroke-width="1.500" fill="none" stroke-linecap="round"/></svg>Otter &amp; Elbow</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#services">Services</a><a href="#prices">Prices</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="btn" id="d-call" data-demo>Call now</button>
+</div></header>
+<main>
+
+<section id="p-home">
+<style>
+.hero{padding-bottom:0;background:linear-gradient(#ffcf3f 60%,#ffdf7a)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"t h" "p h";grid-template-rows:auto 1fr;gap:22px 40px}
+.t{grid-area:t;display:grid;gap:16px;align-content:start}.h{grid-area:h;align-self:end}.p{grid-area:p;position:relative;margin-bottom:40px}
+.house{display:block;overflow:visible;width:100%;height:auto}
+.room{cursor:pointer}.room .veil{fill:#1d2424;opacity:.34;transition:opacity .25s}.room:hover .veil{opacity:.15}.room.on .veil{opacity:0}
+.room .wet{visibility:hidden}.room.on .wet{visibility:visible}
+.room .tag{fill:#fff}.room .tagt{font:700 17px Figtree,sans-serif;fill:#1d2424;text-anchor:middle}
+.room.on .tag{fill:#d43f22}.room.on .tagt{fill:#fff}
+.room:focus{outline:none}.room:focus-visible .veil{opacity:0;stroke:#1d2424;stroke-width:6}
+.flow{stroke:#5cc3ee;stroke-width:6;stroke-linecap:round;stroke-dasharray:10 14;fill:none;animation:fl .7s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+.bob{animation:bob 3.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(4px)}}
+.fix{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:20px 22px;display:grid;gap:12px}
+.fix ol{margin:0;padding-left:22px;display:grid;gap:6px}.fix li::marker{font-weight:700;color:var(--deep)}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "h" "p";gap:18px}.p{margin-bottom:32px}}
+</style>
+<div class="band hero"><div class="in">
+<div class="t"><h1>Where's the water coming from?</h1><p>Tap the room. We'll tell you what to do right now, then come and fix it. Joburg homes, seven days a week.</p>
+<div class="row"><button class="btn r" id="d-wa" data-demo>WhatsApp us</button><a class="btn w" href="#prices">See prices</a></div></div>
+<div class="h"><svg class="house" viewBox="0 0 720 640" role="group" aria-label="Cutaway house. Choose a room to see what to do.">
+<circle cx="640" cy="92" r="46" fill="#fff3cc"/>
+<path d="M-2000 548H0c60-60 120-52 170-20s120 20 200 0 180-60 350-10H2700v122H-2000z" fill="#f2b32c"/>
+<rect x="-2000" y="548" width="4700" height="92" fill="#8a4b2a"/><rect x="-2000" y="548" width="4700" height="12" fill="#5f9a3f"/>
+<g><rect x="28" y="430" width="16" height="122" fill="#6b4329"/><circle cx="36" cy="400" r="42" fill="#8e6cc0"/><circle cx="14" cy="424" r="28" fill="#7c59b0"/><circle cx="62" cy="426" r="27" fill="#a586d3"/></g>
+<rect x="500" y="84" width="46" height="90" fill="#a92c14"/><rect x="492" y="76" width="62" height="14" rx="3" fill="#7d1f0d"/>
+<path d="M58 232 360 58l302 174z" fill="#d43f22"/><path d="M360 58l302 174h-60L360 92z" fill="#a92c14"/>
+<rect x="88" y="228" width="544" height="324" fill="#fff"/><rect x="616" y="228" width="16" height="324" fill="#e2dccb"/>
+
+<g class="room" data-k="geyser"><path d="M132 226 360 95l228 131z" fill="#f4c9a4"/><path d="M360 95v131M246 161v65M474 161v65" stroke="#c98a5c" stroke-width="8"/>
+<rect x="286" y="146" width="150" height="58" rx="26" fill="#fbfbf7"/><path d="M290 186c4 12 12 18 24 18h96c14 0 24-8 26-20z" fill="#d5dada"/><rect x="306" y="146" width="7" height="58" fill="#c3caca"/><rect x="408" y="146" width="7" height="58" fill="#c3caca"/><circle cx="361" cy="172" r="9" fill="#d43f22"/><path d="M300 204v12h124v-12" stroke="#7a5236" stroke-width="7" fill="none"/>
+<g class="wet"><path class="flow" d="M330 206v18M350 206v18M390 206v18"/><ellipse cx="360" cy="224" rx="92" ry="5" fill="#5cc3ee"/></g>
+<path class="veil" d="M132 226 360 95l228 131z"/><rect class="tag" x="462" y="192" width="80" height="28" rx="14"/><text class="tagt" x="502" y="212">Geyser</text></g>
+
+<g class="room" data-k="tap"><rect x="100" y="238" width="252" height="146" fill="#bfe3ea"/><path d="M100 274h252M100 310h252M142 238v108M184 238v108M226 238v108M268 238v108M310 238v108" stroke="#fff" stroke-width="3"/><rect x="100" y="346" width="252" height="38" fill="#7fb6c2"/>
+<rect x="290" y="250" width="44" height="50" rx="22" fill="#fff"/><rect x="295" y="255" width="34" height="40" rx="17" fill="#dff3f7"/>
+<g class="bob"><circle cx="188" cy="282" r="5" fill="#5b3822"/><circle cx="246" cy="282" r="5" fill="#5b3822"/><path d="M217 258c20 0 30 12 30 28 0 8-5 12-5 20v26h-50v-26c0-8-5-12-5-20 0-16 10-28 30-28z" fill="#7d5033"/><ellipse cx="217" cy="298" rx="25" ry="12" fill="#f0d9bd"/><circle cx="206" cy="281" r="3.4" fill="#1d2424"/><circle cx="228" cy="281" r="3.4" fill="#1d2424"/><path d="M209 289c0-3 16-3 16 0 0 3-5 6-8 6s-8-3-8-6z" fill="#1d2424"/><path d="M217 295v4m0 0c-2 3-7 2-8 0m8 0c2 3 7 2 8 0" stroke="#1d2424" stroke-width="1.500" fill="none"/><path d="M198 298l-20-4M198 303l-19 3M236 298l20-4M236 303l19 3" stroke="#1d2424" stroke-width="1.6"/><path d="M197 262c2-14 38-14 40 0z" fill="#d43f22"/><path d="M192 262h52" stroke="#a92c14" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M130 322h196l-10 34c-3 10-10 14-20 14H160c-10 0-17-4-20-14z" fill="#fff"/><path d="M136 344h184l-4 12c-3 10-10 14-20 14H160c-10 0-17-4-20-14z" fill="#d9e6e8"/><rect x="122" y="314" width="212" height="12" rx="6" fill="#fff"/><circle cx="160" cy="310" r="10" fill="#fff"/><circle cx="176" cy="313" r="7" fill="#fff"/><circle cx="264" cy="311" r="9" fill="#fff"/>
+<path d="M318 314v-20h-22v8" stroke="#8c9999" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M310 286h16" stroke="#d43f22" stroke-width="6" stroke-linecap="round"/>
+<g class="wet"><path class="flow" d="M296 306v14"/></g>
+<rect class="veil" x="100" y="238" width="252" height="146"/><rect class="tag" x="108" y="246" width="66" height="28" rx="14"/><text class="tagt" x="141" y="266">Tap</text></g>
+
+<g class="room" data-k="toilet"><rect x="364" y="238" width="252" height="146" fill="#f7d9b0"/><rect x="364" y="346" width="252" height="38" fill="#c98a5c"/><rect x="392" y="256" width="60" height="58" rx="4" fill="#fff"/><rect x="398" y="262" width="48" height="46" fill="#8fd0ee"/><path d="M422 262v46M398 285h48" stroke="#fff" stroke-width="4"/>
+<rect x="528" y="282" width="52" height="44" rx="6" fill="#fff"/><rect x="566" y="282" width="14" height="44" rx="5" fill="#dcd6c8"/><path d="M478 322h84v8c0 14-10 22-24 22l4 20h-44l2-20c-14-2-22-14-22-30z" fill="#fff"/><path d="M504 352h34l4 20h-44z" fill="#dcd6c8"/><rect x="472" y="316" width="70" height="9" rx="4.500" fill="#a92c14"/><circle cx="554" cy="276" r="5" fill="#8c9999"/><rect x="590" y="314" width="16" height="22" rx="4" fill="#fff"/>
+<path d="M584 372v-34h-6" stroke="#c4703c" stroke-width="6" fill="none"/>
+<g class="wet"><path class="flow" d="M544 328c10 8 14 24 16 44M536 330c2 14 2 28 2 42"/><ellipse cx="528" cy="376" rx="76" ry="6" fill="#5cc3ee"/></g>
+<rect class="veil" x="364" y="238" width="252" height="146"/><rect class="tag" x="372" y="246" width="74" height="28" rx="14"/><text class="tagt" x="409" y="266">Toilet</text></g>
+
+<g class="room" data-k="sink"><rect x="100" y="394" width="252" height="154" fill="#ffe08a"/><rect x="100" y="522" width="252" height="26" fill="#d89c3a"/><rect x="190" y="402" width="150" height="38" rx="3" fill="#d43f22"/><path d="M240 402v38M290 402v38" stroke="#a92c14" stroke-width="4"/>
+<rect x="112" y="466" width="228" height="10" rx="3" fill="#6b4329"/><rect x="118" y="476" width="88" height="52" fill="#d43f22"/><rect x="276" y="476" width="58" height="52" fill="#d43f22"/><rect x="206" y="476" width="70" height="52" fill="#5a2417"/><path d="M208 470h66l-6 22h-54z" fill="#dfe6e6"/><path d="M241 492v14c0 10 18 10 18 0v-4h17" stroke="#c4703c" stroke-width="8" fill="none"/><path d="M262 466v-20c0-12-22-12-22 0" stroke="#8c9999" stroke-width="7" fill="none"/>
+<circle cx="150" cy="456" r="11" fill="#fff"/><path d="M130 466c0-14 40-14 40 0z" fill="#fff"/>
+<g class="wet"><path d="M208 462h66v8h-66z" fill="#7f9a5a"/><path class="flow" style="stroke:#7f9a5a" d="M212 468c-10 6-10 30-10 56M272 468c10 6 10 30 10 56"/><ellipse cx="240" cy="530" rx="84" ry="6" fill="#7f9a5a"/></g>
+<rect class="veil" x="100" y="394" width="252" height="154"/><rect class="tag" x="108" y="402" width="60" height="28" rx="14"/><text class="tagt" x="138" y="422">Sink</text></g>
+
+<g class="room" data-k="burst"><rect x="364" y="394" width="252" height="154" fill="#cfe0b8"/><rect x="364" y="522" width="252" height="26" fill="#a0764a"/>
+<path d="M392 548V440h200v-46" stroke="#c4703c" stroke-width="11" fill="none" stroke-linejoin="round"/><path d="M389 548V437h206" stroke="#e59a67" stroke-width="3" fill="none"/><rect x="484" y="431" width="22" height="18" rx="3" fill="#9c5428"/>
+<path d="M430 480h112a14 14 0 0 1 14 14v30H416v-30a14 14 0 0 1 14-14z" fill="#8e6cc0"/><rect x="404" y="494" width="24" height="34" rx="9" fill="#7c59b0"/><rect x="544" y="494" width="24" height="34" rx="9" fill="#7c59b0"/><path d="M428 508h116" stroke="#7c59b0" stroke-width="4"/>
+<path d="M596 528v-60" stroke="#6b4329" stroke-width="5"/><path d="M580 470l8-24h16l8 24z" fill="#ffcf3f"/>
+<g class="wet"><path class="flow" d="M495 440c-30-26-54-12-62 34M495 440c-10-20-26-14-30 30M495 440c30-26 54-12 62 34M495 440c10-20 26-14 30 30"/><path d="M364 536c30-8 60 8 90 0s60 8 90 0 50 4 72 0v12H364z" fill="#5cc3ee"/></g>
+<rect class="veil" x="364" y="394" width="252" height="154"/><rect class="tag" x="372" y="402" width="98" height="28" rx="14"/><text class="tagt" x="421" y="422">Burst pipe</text></g>
+
+<g class="room" data-k="drain"><path d="M88 582h560l72 14H2700" stroke="#c9b9a0" stroke-width="26" fill="none"/><path d="M88 575h560l72 14H2700" stroke="#e8dcc6" stroke-width="5" fill="none"/><path d="M240 548v24M540 548v24" stroke="#c9b9a0" stroke-width="16"/>
+<g class="wet"><path d="M430 584c-8-14 12-20 20-12 12-8 28 0 22 12 6 12-12 18-22 10-10 8-28 2-20-10z" fill="#5b4a2f"/><path class="flow" d="M120 582h290"/><path class="flow" d="M664 586V556"/><ellipse cx="668" cy="550" rx="44" ry="7" fill="#7f9a5a"/></g>
+<rect x="648" y="544" width="36" height="8" rx="2" fill="#4c5352"/>
+<path class="veil" d="M88 566H2700v44H88z"/><rect class="tag" x="96" y="600" width="72" height="28" rx="14"/><text class="tagt" x="132" y="620">Drain</text></g>
+<path d="M88 232h544M88 389h544M358 232v316" stroke="#1d2424" stroke-width="8"/><path d="M92 228v322M628 228v322" stroke="#1d2424" stroke-width="8"/>
+</svg></div>
+<div class="p fix" aria-live="polite"><h3 id="f-h">Geyser burst or dripping</h3><ol id="f-l"><li>Switch off the geyser breaker on your DB board.</li><li>Close the main water supply to the house.</li><li>Put a bucket under the drip and move anything that can spoil.</li><li>Keep away from wet lights and plugs.</li></ol><button class="btn" id="d-fix" data-demo>Send this to a plumber</button></div>
+</div></div>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:8px solid var(--copper)}
+.steps div{padding:26px 28px 0 0;position:relative}.steps div::before{content:"";position:absolute;top:-17px;left:-6px;width:26px;height:26px;border-radius:50%;background:var(--copper);border:6px solid #fff}
+.steps h3{margin-bottom:6px}
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:28px}
+.jobs a{display:flex;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:2px solid #ffffff55;margin-right:24px;text-decoration:none;font:700 21px Gabarito,sans-serif}.jobs a:hover{border-color:var(--sun);color:var(--sun)}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:8px solid var(--copper);gap:24px;padding-left:28px}.steps div{padding:0}.steps div::before{top:0;left:-45px}.jobs{grid-template-columns:minmax(0,1fr)}.jobs a{margin:0}}
+</style>
+<div class="band white"><div class="in"><h2>You'll know the price before we start</h2><div class="steps">
+<div><h3>Send a photo</h3><p>WhatsApp us the leak and your suburb. We'll tell you if it can wait until morning.</p></div>
+<div><h3>We come and look</h3><p>You get a time and the plumber's name. The call-out fee covers the first half hour.</p></div>
+<div><h3>You say yes, we fix it</h3><p>We write the price down first. If you say no, you pay only the call-out.</p></div></div></div></div>
+<div class="band red"><div class="in"><h2>What we fix most</h2><div class="jobs" id="jobs"></div></div></div>
+</section>
+
+<section id="p-services" hidden>
+<style>
+.srv{display:grid;margin-top:32px}.srv article{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1.2fr);gap:8px 28px;align-items:center;padding:24px 0;border-top:3px solid var(--ink)}
+.srv svg{width:84px;height:84px}.srv h2{font-size:28px}.srv ul{margin:0;padding-left:20px}
+@media(max-width:700px){.srv article{grid-template-columns:64px minmax(0,1fr)}.srv svg{width:64px;height:64px}.srv .d{grid-column:1/-1}}
+</style>
+<div class="band"><div class="in"><h1>From a dripping tap to a new geyser</h1><div class="srv" id="srv"></div></div></div>
+<div class="band red"><div class="in"><h2>Not sure what's wrong?</h2><p style="margin:12px 0 22px">Send a photo or a short video. That's usually enough for us to know what to bring.</p><button class="btn w" id="d-srv" data-demo>Send a photo</button></div></div>
+</section>
+
+<section id="p-prices" hidden>
+<style>
+.pr{display:grid;margin-top:28px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:8px 26px}
+.pr div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:baseline;padding:16px 0;border-bottom:2px dashed #cfc8b4}.pr div:last-child{border:0}
+.pr b{font:800 26px Gabarito,sans-serif;white-space:nowrap}.pr h2{font-size:21px;font-family:Gabarito,sans-serif}.pr p{grid-column:1/-1;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h2{font-size:26px;margin-bottom:8px}
+</style>
+<div class="band"><div class="in"><h1>Prices you can see before you call</h1><p class="note" style="margin-top:14px;color:#3a3f3d">Sample prices, made up for this demo.</p><div class="pr" id="pr"></div></div></div>
+<div class="band white"><div class="in two"><div><h2>Is it an insurance claim?</h2><p>Many home policies cover a burst geyser. Phone your insurer before we replace it, because some send their own plumber. We'll give you photos and a written report either way.</p></div><div><h2>How to pay</h2><p>Card, EFT or cash when the job is done. For a new geyser we ask for the cost of the unit up front, and the rest when the water's hot.</p></div></div></div>
+</section>
+
+<section id="p-about" hidden>
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px;align-items:center}.ab p+p{margin-top:14px}.ab h1{margin-bottom:18px}
+@media(max-width:820px){.ab{grid-template-columns:minmax(0,1fr)}}
+.yours{border:3px dashed var(--ink);border-radius:18px;padding:22px 24px;display:grid;gap:8px}
+.vow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}@media(max-width:700px){.vow{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<div class="band"><div class="in ab"><div><h1>Small team, big spanners</h1><p>We're a family plumbing business with one yellow van, and we work across Joburg's northern suburbs.</p><p>Otters look after waterways. Elbows are the bends in your pipes. We look after both, and we wipe our boots at the door.</p></div>
+<svg viewBox="0 0 640 380" style="width:100%;height:auto;border-radius:24px" role="img" aria-label="Yellow plumbing van with an otter driving"><rect width="640" height="380" rx="24" fill="#8fd0ee"/><circle cx="540" cy="80" r="40" fill="#fff3cc"/><path d="M0 240c80-50 150-40 230-10s200-60 410 0v150H0z" fill="#8e6cc0"/><path d="M0 296h640v84H0z" fill="#4c5352"/><path d="M30 338h70m50 0h70m50 0h70m50 0h70m50 0h70" stroke="#fff" stroke-width="6"/><ellipse cx="320" cy="318" rx="235" ry="10" fill="#2f3534"/>
+<path d="M100 120h270c60 0 88 14 112 62l18 34 40 14c12 4 18 12 18 24v42H100z" fill="#ffcf3f"/><path d="M100 236h458v60H100z" fill="#f0b52a"/><path d="M100 120h270v24H100z" fill="#d43f22"/><path d="M386 146c42 0 60 10 76 40l14 28h-90z" fill="#bfe3ea"/><g><circle cx="412" cy="168" r="6" fill="#6b4329"/><circle cx="440" cy="168" r="6" fill="#6b4329"/><path d="M426 160c14 0 20 11 20 26v28h-40v-28c0-15 6-26 20-26z" fill="#7d5033"/><ellipse cx="428" cy="191" rx="13" ry="9" fill="#f0d9bd"/><circle cx="419" cy="179" r="2.500" fill="#1d2424"/><circle cx="435" cy="179" r="2.500" fill="#1d2424"/><path d="M424 185h8l-4 4z" fill="#1d2424"/></g><path d="M100 110h250" stroke="#c4703c" stroke-width="12" stroke-linecap="round"/><text x="122" y="206" font-family="Gabarito,sans-serif" font-weight="800" font-size="38" fill="#1d2424">Otter &amp; Elbow</text><text x="330" y="272" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="18" fill="#8d210c">Leaks, geysers, drains</text>
+<g fill="#1d2424"><circle cx="190" cy="298" r="36"/><circle cx="470" cy="298" r="36"/></g><g fill="#c3caca"><circle cx="190" cy="298" r="16"/><circle cx="470" cy="298" r="16"/></g><rect x="544" y="244" width="14" height="18" rx="4" fill="#fff"/></svg></div></div>
+<div class="band white"><div class="in"><h2>What you can hold us to</h2><div class="vow"><div><h3>We answer</h3><p>If we can't pick up, we message you back within the hour.</p></div><div><h3>We're on time</h3><p>If we're running late, you hear from us before you have to ask.</p></div><div><h3>We clean up</h3><p>Old parts and wet cardboard leave with us.</p></div></div></div></div>
+<div class="band"><div class="in yours"><h3>Your proof goes here</h3><p>On your own site, this space holds your registration details, photos of real jobs and reviews from real customers. This business is made up, so we've left it empty.</p></div></div>
+</section>
+
+<section id="p-contact" hidden>
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px 56px}@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+form{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:700}input,select,textarea{width:100%;font:16px Figtree,sans-serif;padding:12px;border:2px solid #6d7573;border-radius:10px;background:#fff;color:var(--ink);min-height:48px}textarea{min-height:104px;resize:vertical}
+.info{display:grid;gap:26px;align-content:start}.info p{margin-top:4px}.big{font:800 34px/1.1 Gabarito,sans-serif}
+.sent{background:#dff3d4;border-radius:14px 14px 14px 2px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<div class="band"><div class="in"><h1 style="margin-bottom:28px">Tell us what's leaking</h1><div class="ct">
+<form id="f"><label for="c-name">Your name<input id="c-name" autocomplete="off" required></label><label for="c-sub">Suburb<input id="c-sub" autocomplete="off" required></label><label for="c-job">What's wrong?<select id="c-job"></select></label><label for="c-msg">Anything else we should know?<textarea id="c-msg" placeholder="Water is coming through the ceiling"></textarea></label><button class="btn r" id="c-go">Make my WhatsApp message</button>
+<div id="c-out" hidden tabindex="-1"><p style="font-weight:700;margin-bottom:8px">This is what the plumber would get:</p><div class="sent" id="c-txt"></div><p class="note" style="margin-top:10px">Nothing was sent, because this is a sample site. On your site, it opens in WhatsApp, ready to send to you.</p></div></form>
+<div class="info"><div><h3>Call or WhatsApp</h3><p class="big">000 555 0142</p><p class="note" style="color:#3a3f3d">Made-up number. Please don't call it.</p></div><div><h3>Hours</h3><p>Monday to Friday, 07:00 to 18:00<br>Saturday and Sunday, 08:00 to 13:00<br>Burst pipes and geysers, any time</p></div><div><h3>Where we work</h3><p>Randburg, Northcliff, Fairland, Linden, Greenside, Parkhurst, Bryanston and Fourways. Just outside? Ask us.</p></div></div>
+</div></div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--ink);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}footer h2{font-size:28px;margin-bottom:8px}footer p{max-width:52ch}
+dialog{border:3px solid var(--ink);border-radius:20px;padding:28px;max-width:480px;width:calc(100% - 32px);color:var(--ink);background:#fff}dialog::backdrop{background:#1d2424b3}dialog>div{display:grid;gap:14px}dialog h2{font-size:28px}
+</style>
+<footer class="band"><div class="in"><div><h2>Like this site?</h2><p><a href="https://digitalizeme.co.za/">digitalizeMe</a> builds sites like this for Joburg businesses, from R5000 for up to 5 pages. Your site and domain are yours.</p></div><button class="btn w" id="d-foot" data-demo>Get a site like this</button></div></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-h"><div><h2 id="dlg-h">Your customers would reach you here</h2><p>This is a sample, so there's no plumber on the other end. On your own site, these buttons call or WhatsApp you.</p><p><b>Want one?</b> Sites start at R5000 for up to 5 pages. This sample also shows two extras: WhatsApp buttons (R250) and the tap-a-room house, which is a custom request quoted separately.</p>
+<div class="row"><a class="btn r" id="dlg-wa" target="_blank" rel="noopener" href="https://wa.me/27730387838?text=Hi%20Jon%2C%20I%20saw%20the%20sample%20plumber%20site%20and%20I%27d%20like%20one%20for%20my%20business.">WhatsApp digitalizeMe</a><a class="btn" id="dlg-price" href="https://digitalizeme.co.za/#build">Price up yours</a><button class="btn w" id="dlg-x" style="border:2px solid var(--ink)">Back to the sample</button></div><p class="note">Or email <a href="mailto:hello@digitalizeme.co.za">hello@digitalizeme.co.za</a></p></div></dialog>
+
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const FIX={
+geyser:['Geyser burst or dripping',['Switch off the geyser breaker on your DB board.','Close the main water supply to the house.','Put a bucket under the drip and move anything that can spoil.','Keep away from wet lights and plugs.']],
+tap:['Tap that won\'t stop dripping',['Turn it off gently. Forcing it can damage the washer.','Close the small valve under the basin, if there is one.','It can usually wait for a weekday visit, which costs less.']],
+toilet:['Toilet leaking or overflowing',['Don\'t flush again.','Turn the small valve next to the toilet clockwise to close it.','No valve? Close the main water supply to the house.']],
+sink:['Sink blocked or backing up',['Stop running water, and turn off the dishwasher and washing machine.','Try a plunger before chemicals.','If you\'ve used drain cleaner, tell us. It can burn.']],
+burst:['Pipe burst',['Close the main water supply, usually near your meter or front wall.','Open a cold tap outside to empty the pipes.','If water is near plugs or lights, stay out of the room. Switch off the main switch only if you can reach it safely.']],
+drain:['Outside drain overflowing',['Stop using water in the house.','Keep children and pets away from it.','If it\'s coming from a manhole in the street, report it to Joburg Water.']]};
+const JOBS=[['Geysers','geyser',['Repairs, valves and thermostats','New electric, gas and solar geysers','Geyser timers and blankets'],'Hot water back, or a straight answer on replacing it.'],
+['Burst pipes','burst',['Emergency shut-off and repair','Copper, PEX and old steel pipes','Making good the hole in the wall'],'We stop the water first and talk second.'],
+['Blocked drains','drain',['Kitchen, bathroom and outside drains','High-pressure cleaning','Camera inspection for repeat blockages'],'If it keeps blocking, we find out why.'],
+['Leak detection','sink',['High water bill checks','Damp walls and ceilings','Written report for your insurer'],'We find the leak before we open the wall.'],
+['Taps and toilets','tap',['Drips, washers and cartridges','Running or leaking cisterns','New taps, basins and showers'],'Small jobs are welcome. Save them up and we\'ll do them in one visit.'],
+['Backup water','toilet',['Tanks and pumps','Filters','Switching between tank and municipal water'],'So the shower still works when the water\'s off.']];
+const IC={geyser:'<rect x="14" y="26" width="56" height="30" rx="14" fill="#fff"/><path d="M26 26v30M58 26v30" stroke="#c3caca" stroke-width="4"/><circle cx="42" cy="41" r="5" fill="#d43f22"/><path d="M34 62v8M46 62v8" stroke="#5cc3ee" stroke-width="5" stroke-linecap="round"/>',
+burst:'<path d="M12 48h60" stroke="#c4703c" stroke-width="13"/><rect x="36" y="38" width="12" height="20" rx="2" fill="#f0b48a"/><path d="M42 34V16M34 34 24 20M50 34l10-14" stroke="#5cc3ee" stroke-width="5" stroke-linecap="round"/>',
+drain:'<circle cx="42" cy="42" r="24" fill="#c3caca"/><path d="M42 24v36M24 42h36M29 29l26 26M55 29 29 55" stroke="#1d2424" stroke-width="5"/>',
+sink:'<circle cx="37" cy="37" r="18" fill="#bfe3ea" stroke="#fff" stroke-width="6"/><path d="m51 51 16 16" stroke="#c4703c" stroke-width="9" stroke-linecap="round"/><path d="M37 26c6 8 8 11 8 15a8 8 0 0 1-16 0c0-4 2-7 8-15z" fill="#1b8fc4"/>',
+tap:'<path d="M18 40h32c8 0 12 5 12 12v4" stroke="#fff" stroke-width="12" fill="none"/><path d="M36 38V24M24 22h24" stroke="#d43f22" stroke-width="7" stroke-linecap="round"/><path d="M62 62v8" stroke="#5cc3ee" stroke-width="6" stroke-linecap="round"/>',
+toilet:'<path d="M16 32c0-10 52-10 52 0v34a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5z" fill="#5cc3ee"/><path d="M16 32c0-10 52-10 52 0z" fill="#1b8fc4"/><rect x="34" y="17" width="16" height="9" rx="3" fill="#1b8fc4"/><path d="M16 44h52M16 56h52" stroke="#1b8fc4" stroke-width="3"/><path d="M68 63h9v6" stroke="#c4703c" stroke-width="5" fill="none"/>'};
+const PRICES=[['Call-out, weekdays','R650','Includes the first half hour of work.'],['Call-out, nights and weekends','R950','Includes the first half hour of work.'],['Extra labour','R480 an hour','Charged in half hours.'],['Unblock an indoor drain','From R850','Outside drains start at R1200.'],['Replace a tap washer or cartridge','From R380','Plus the call-out. Parts included.'],['New 150-litre electric geyser, fitted','From R11 500','Unit, valves, drip tray and fitting. We quote after looking at your roof.']];
+
+$('#jobs').innerHTML=JOBS.map(j=>`<a href="#services">${j[0]}<span aria-hidden="true">→</span></a>`).join('');
+$('#srv').innerHTML=JOBS.map(j=>`<article><svg viewBox="0 0 84 84" aria-hidden="true"><rect width="84" height="84" rx="20" fill="#1d2424"/>${IC[j[1]]}</svg><h2>${j[0]}</h2><div class="d"><p><b>${j[3]}</b></p><ul>${j[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+$('#pr').innerHTML=PRICES.map(p=>`<div><h2>${p[0]}</h2><b>${p[1]}</b><p>${p[2]}</p></div>`).join('');
+$('#c-job').innerHTML=[...Object.values(FIX).map(f=>f[0]),'Something else'].map(x=>`<option>${x}</option>`).join('');
+
+let cur='geyser';
+const pick=k=>{cur=k;$$('.room').forEach(r=>{const on=r.dataset.k===k;r.classList.toggle('on',on);r.setAttribute('aria-pressed',on)});$('#f-h').textContent=FIX[k][0];$('#f-l').innerHTML=FIX[k][1].map(x=>`<li>${x}</li>`).join('')};
+$$('.room').forEach(r=>{r.setAttribute('role','button');r.setAttribute('tabindex','0');r.setAttribute('aria-label',FIX[r.dataset.k][0]);r.addEventListener('click',()=>pick(r.dataset.k));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(r.dataset.k)}})});
+pick('geyser');
+
+const PG=['home','services','prices','about','contact'];
+const go=first=>{const h=location.hash.slice(1),p=PG.includes(h)?h:'home';PG.forEach(x=>$('#p-'+x).hidden=x!==p);$$('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(!first)scrollTo(0,0)};
+addEventListener('hashchange',()=>go());go(true);
+
+const dlg=$('#dlg');
+$$('[data-demo]').forEach(b=>b.addEventListener('click',()=>dlg.showModal()));
+$('#dlg-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const F=['c-name','c-sub','c-job','c-msg'].map(i=>document.getElementById(i));
+try{const s=JSON.parse(sessionStorage.getItem('otter')||'[]');F.forEach((e,i)=>{if(s[i])e.value=s[i]})}catch{}
+$('#f').addEventListener('input',()=>{try{sessionStorage.setItem('otter',JSON.stringify(F.map(e=>e.value)))}catch{}});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const[n,s,j,m]=F.map(x=>x.value.trim());$('#c-txt').textContent=`Hi, it's ${n} in ${s}.\nProblem: ${j}${m?'\n'+m:''}`;$('#c-out').hidden=false;$('#c-out').focus();$('#c-out').scrollIntoView({block:'nearest'})});
+}</script>
+</body></html>

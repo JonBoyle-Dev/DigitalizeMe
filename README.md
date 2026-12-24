@@ -9,11 +9,12 @@
 
 The website for digitalizeMe, which builds websites for Joburg businesses from R5000 for up to 5 pages.
 
-It's one page of plain HTML, CSS and JavaScript, with no build step and nothing to install.
+It's plain HTML, CSS and JavaScript, with no build step and nothing to install. The main site is one page, `index.html`.
 
 ## What's on the page
 
 - **Live sample:** visitors type a business name, pick a trade and watch a sample site build itself in 3D.
+- **Sample site:** a link to a finished five-page site for a made-up plumber.
 - **Build yours, see the price:** visitors choose pages and extras, add their logo, photos, text and colour, and see a preview and running estimate. They can also add custom requests, which are quoted individually.
 - **How it works:** a scroll-driven story from sketch to live site.
 - **Questions and contact details.**
@@ -27,7 +28,7 @@ Download the repository and open `index.html` in a browser.
 ## Put it live on cPanel hosting
 
 1. In cPanel, open **Git Version Control**, click **Create** and clone `https://github.com/JonBoyle-Dev/DigitalizeMe.git` into `repositories/DigitalizeMe`.
-2. Click **Manage**, then **Pull or Deploy**, then **Deploy HEAD Commit**. This copies `index.html` into `public_html`, as set in `.cpanel.yml`.
+2. Click **Manage**, then **Pull or Deploy**, then **Deploy HEAD Commit**. This copies the site files into `public_html`, as set in `.cpanel.yml`. If you add a new file, add it there too.
 3. After later changes, click **Update from Remote**, then **Deploy HEAD Commit**.
 
 ## Put it live with GitHub Pages
@@ -36,11 +37,21 @@ Download the repository and open `index.html` in a browser.
 2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 3. To use your own domain, add it under **Custom domain** on the same page and follow GitHub's DNS steps.
 
-Any other static host works too. Upload `index.html` to the web root.
+Any other static host works too. Upload `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml`, `images` and `samples` to the web root.
 
 ## Change things
 
-Everything is in `index.html`.
+The main page is all in `index.html`. The other files are:
+
+| File | What it is |
+|---|---|
+| `samples/plumber/index.html` | The Otter & Elbow sample site. Google is asked not to list it |
+| `images/share.jpg` | The picture shown when the link is shared on WhatsApp or Facebook |
+| `images/sample-plumber.jpg` | Picture of the sample site |
+| `privacy.html` | Privacy note |
+| `robots.txt`, `sitemap.xml` | Help Google find the site |
+
+In `index.html`:
 
 | To change | Look for |
 |---|---|
@@ -51,7 +62,6 @@ Everything is in `index.html`.
 | Maximum number of custom requests | `MAXASK` in the script |
 | Sample businesses | `trades` in the script |
 | Site colours | `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line |
-| Phone number | `073 038 7838` and `+27730387838` |
 | WhatsApp number | `WHATSAPP` in the script, and `wa.me/27730387838` in the links |
 | Email address | `hello@digitalizeme.co.za` |
 
@@ -78,4 +88,4 @@ Use the SVG for print and the PNG for social media.
 
 ## Contact
 
-Jon: 073 038 7838, hello@digitalizeme.co.za
+Jon: hello@digitalizeme.co.za

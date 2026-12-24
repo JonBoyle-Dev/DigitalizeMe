@@ -9,6 +9,13 @@
 <meta property="og:title" content="Your business called. It wants a website.">
 <meta property="og:description" content="Websites from R5000 for up to 5 pages. Built in Joburg by digitalizeMe.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://digitalizeme.co.za/">
+<meta property="og:image" content="https://digitalizeme.co.za/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Your business called. It wants a website. From R5000 for up to 5 pages.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://digitalizeme.co.za/">
 <meta name="theme-color" content="#081223">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 role=%22img%22 aria-label=%22digitalizeMe%22 viewBox=%220 0 280 280%22%3E%3Crect width=%22280%22 height=%22280%22 rx=%2264%22 fill=%22%23081223%22%3E%3C/rect%3E%3Cg transform=%22translate(39 90)%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M0 0H40A50 50 0 0 1 40 100H0ZM22 22V78H40A28 28 0 0 0 40 22ZM102 0H124V100H102ZM180 0H202V100H180Z%22 fill=%22%23fff%22%3E%3C/path%3E%3Cpath d=%22M129 0L152 34L175 0V36L152 70L129 36Z%22 fill=%22%237CCBFF%22%3E%3C/path%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap">
@@ -25,6 +32,7 @@ h3{font-size:22px;line-height:1.2;letter-spacing:-.015em}
 a{color:inherit;text-underline-offset:4px}
 .wrap{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,48px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:14px;background:var(--accent);color:var(--ink);font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),background .2s}
+.herogo{display:flex;flex-wrap:wrap;gap:12px}.btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}.btn.ghost:hover{background:#ffffff1f}
 .btn:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 78%,#fff)}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 section{padding-block:clamp(64px,9vw,128px)}
@@ -110,7 +118,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 <form class="try" id="try">
 <div><label for="biz">What's your business called?</label><input type="text" id="biz" maxlength="28" autocomplete="organization"></div>
 <fieldset><legend>What do you do?</legend><div class="chips" id="chips"></div></fieldset>
-<div><button class="btn" type="submit">Price up my site</button></div>
+<div class="herogo"><button class="btn" type="submit">Price up my site</button><a class="btn ghost" href="#sample">See a sample site</a></div>
 </form>
 </div>
 <div>
@@ -152,6 +160,23 @@ section{padding-block:clamp(64px,9vw,128px)}
 <p class="say"><b>For up to 5 pages</b>Need more pages, bookings or an online shop? Add them below and see what it comes to.</p>
 </div>
 <ul class="pages" id="pages"></ul>
+</div></section>
+
+<style>
+.eg{background:var(--pale);padding-block:clamp(56px,7vw,100px)}
+.eg .wrap{display:grid;gap:32px 64px;align-items:center}
+.eg h2{max-width:11em}.eg p{font-size:19px;margin:18px 0 26px;max-width:32em}.eg small{display:block;font-size:15px;margin-top:16px;color:#3d4a55}
+.eg figure{margin:0;border-radius:16px;overflow:hidden;background:var(--dark);box-shadow:0 24px 60px #08122333}
+.eg figure a{display:block}.eg .b{display:flex;gap:7px;padding:13px 16px}.eg .b i{width:11px;height:11px;border-radius:50%;background:#ffffff59}
+.eg img{display:block;width:100%;height:auto}.eg .btn{background:var(--strong);color:#fff}.eg .btn:hover{background:var(--dark)}
+@media(min-width:900px){.eg .wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+</style>
+<section class="eg" id="sample" aria-labelledby="eg-h"><div class="wrap">
+<div><h2 id="eg-h">Have a click around</h2>
+<p>This is a five-page plumber's site. Tap a room in the house and it tells you what to do about the leak, then who to call.</p>
+<a class="btn" href="samples/plumber/">Open the sample site</a>
+<small>I made up the business to show you what's possible. The house drawing and WhatsApp buttons are extras.</small></div>
+<figure><a href="samples/plumber/" tabindex="-1" aria-hidden="true"><div class="b"><i></i><i></i><i></i></div><img src="images/sample-plumber.jpg" width="1200" height="800" loading="lazy" alt=""></a></figure>
 </div></section>
 
 <style>
@@ -384,7 +409,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div><dt>Who owns the domain?</dt><dd>You do. It's registered in your name, whether I host the site or not. The yearly fee is separate, and you'll see it before you say yes.</dd></div>
 <div><dt>What do you need from me?</dt><dd>Your logo if you have one, a few good photos and the basics about your business. If writing isn't your thing, we'll work out the words together.</dd></div>
 <div><dt>Will it work on a phone?</dt><dd>Yes. Open this site on yours to see how it adapts. Your site will do the same.</dd></div>
-<div><dt>Who actually builds it?</dt><dd>Me, Jon. I've spent more than 15 years delivering software, and you deal with me from the first call to the day it goes live.</dd></div>
+<div><dt>Who actually builds it?</dt><dd>Me, Jon. I've spent more than 15 years delivering software, and you deal with me from the first message to the day it goes live.</dd></div>
 </dl>
 </div></section>
 
@@ -392,8 +417,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .contact{background:var(--accent);--mark:var(--ink);padding-bottom:36px;overflow:clip;position:relative}
 .contact .wrap{display:grid;gap:26px;position:relative}
 .contact .giant{position:absolute;right:-60px;top:-50px;width:clamp(240px,36vw,520px);color:color-mix(in srgb,var(--accent) 88%,#000)}
-.contact .tel{font:700 clamp(46px,10.4vw,146px)/.95 var(--head);letter-spacing:-.05em;text-decoration:none;white-space:nowrap}
-.contact .tel:hover{text-decoration:underline;text-decoration-thickness:6px}
+.contact h2{font-size:clamp(46px,9vw,124px);line-height:.95;max-width:8.5em}.contact .say{font-size:21px;max-width:30em}.contact .wab:not(.float){min-height:64px;padding:12px 32px;font-size:21px}
 .wab,.btn.wab{background:#0B7A3E;color:#fff;gap:10px}.btn.wab:hover{background:#096433}
 .float{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 10px 28px #0006;border-radius:28px;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
 .float.away{opacity:0;transform:translateY(20px);visibility:hidden}
@@ -404,11 +428,11 @@ section{padding-block:clamp(64px,9vw,128px)}
 <section class="contact" id="contact">
 <svg class="giant" id="giant" viewBox="129 0 46 70" aria-hidden="true"><path d="M129 0L152 34L175 0V36L152 70L129 36Z" fill="currentColor"/></svg>
 <div class="wrap">
-<h2>Call Jon, get online.</h2>
-<div><a class="tel" href="tel:+27730387838">073 038 7838</a></div>
+<h2>Message Jon, get online.</h2>
+<p class="say">Send me your business name and what you need. I'll reply with a price.</p>
 <div><a class="btn wab" data-wa target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp Jon</a></div>
 <div><a class="mail" href="mailto:hello@digitalizeme.co.za">hello@digitalizeme.co.za</a></div>
-<footer><svg role="img" aria-label="digitalizeMe"><use href="#logo"></use></svg><span>Websites built in Johannesburg</span></footer>
+<footer><svg role="img" aria-label="digitalizeMe"><use href="#logo"></use></svg><span>Websites built in Johannesburg</span><a href="privacy.html">Privacy</a></footer>
 </div></section>
 
 <a class="btn wab float" id="wafloat" data-wa target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp</a>
@@ -729,7 +753,7 @@ $('send').addEventListener('click', () => {
 $('copy').addEventListener('click', async () => {
   addPending();
   try { await navigator.clipboard.writeText(brief()); $('sent').textContent = 'Copied. Paste it into an email or a message to Jon.' + picsNote(); }
-  catch { $('sent').textContent = 'Copying is blocked in this browser. Use the email button, or call 073 038 7838.'; }
+  catch { $('sent').textContent = 'Copying is blocked in this browser. Use the WhatsApp or email button instead.'; }
 });
 function carry() { // bring the name and trade from the top of the page
   base = trade(); colour = {Salon:'#B3124E',Plumber:'#0B3C49','Café':'#3B2117',Guesthouse:'#5A3FA0'}[base];

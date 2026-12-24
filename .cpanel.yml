@@ -2,4 +2,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
-    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp index.html privacy.html robots.txt sitemap.xml $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/images $DEPLOYPATH/samples/plumber
+    - /bin/cp images/share.jpg images/sample-plumber.jpg $DEPLOYPATH/images/
+    - /bin/cp samples/plumber/index.html $DEPLOYPATH/samples/plumber/
