@@ -39,6 +39,7 @@ Everything is in `index.html`.
 | To change | Look for |
 |---|---|
 | Starting price, pages included, price per extra page | `PRICES` in the script, then search for `R5000` to update the wording |
+| Monthly hosting price | `PRICES.hosting` in the script, then search for `R249` in the questions section |
 | Extras and their prices | `EXTRAS` in the script |
 | Pages visitors can choose | `PAGES` in the script. A new page also needs an entry in `VIEWS` |
 | Maximum number of custom requests | `MAXASK` in the script |
@@ -54,7 +55,7 @@ Everything is in `index.html`.
 
 - Email links can't carry attachments, so visitors are reminded to attach their logo and photos.
 - Text and choices are remembered in the visitor's own browser. Pictures are not kept.
-- The price shown is an estimate. Hosting, the domain and custom requests are quoted separately.
+- The price shown is an estimate. Hosting is optional and shown as a separate monthly amount. The domain's yearly fee and custom requests are quoted separately.
 
 The only outside request the page makes is to Google Fonts.
 

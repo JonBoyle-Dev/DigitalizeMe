@@ -192,6 +192,8 @@ section{padding-block:clamp(64px,9vw,128px)}
 .ex i{width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 1.5px #5C628A}
 .ex input:checked+span{box-shadow:inset 0 0 0 2.5px var(--strong)}
 .ex input:checked+span i{background:var(--strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover;box-shadow:none}
+.ex .ro{border-radius:50%}.ex input:checked+span .ro{background:radial-gradient(circle,#fff 0 4px,var(--strong) 4.6px)}
+.per{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;font-weight:600}.per[hidden]{display:none}.per b{font:700 26px/1 var(--head);letter-spacing:-.02em;color:var(--accent)}
 .ask{display:flex;gap:10px;margin-top:-8px}.ask input{flex:1}.ask .btn{flex:none;min-height:50px;padding:8px 22px;background:var(--strong);color:#fff}.ask .btn:hover{background:var(--dark)}
 .asks{list-style:none;margin:0;padding:0;display:grid;gap:9px}.asks:empty{display:none}
 .asks li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 7px 7px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #C3C8E2;font-weight:500;line-height:1.35}
@@ -250,7 +252,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .sum .acts{display:flex;flex-wrap:wrap;gap:10px}
 .sum .link{color:#fff}.sum p{font-size:15px;color:#D5D8EA;line-height:1.45}
 .mini{position:sticky;bottom:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:var(--dark);color:#fff;font-weight:600}
-.mini b{font:700 25px/1 var(--head);color:var(--accent)}.mini .btn{min-height:44px;padding:6px 16px;font-size:16px}
+.mini small{display:block;font-size:14px;font-weight:500}.mini b{font:700 25px/1 var(--head);color:var(--accent)}.mini .btn{min-height:44px;padding:6px 16px;font-size:16px}
 @media(min-width:1000px){.mk .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.side{position:sticky;top:16px;align-self:start}.mini{display:none}}
 </style>
 <section class="mk" id="build"><div class="wrap">
@@ -279,6 +281,13 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div class="pick" id="pgs"></div>
 </fieldset>
 <fieldset><legend>Extras</legend><div class="ex" id="exs"></div></fieldset>
+<fieldset><legend>Once it's built</legend>
+<div class="ex" id="hosts">
+<label><input type="radio" name="host" id="h-care" value="care"><span><i class="ro"></i><b>Host it for me</b><em id="hprice"></em><small>Hosting, security certificate, backups, up to 3 email addresses and one small change a month</small></span></label>
+<label><input type="radio" name="host" id="h-hand" value="hand"><span><i class="ro"></i><b>Hand it over</b><em>No monthly fee</em><small>You get the files and logins, and arrange your own hosting</small></span></label>
+</div>
+<p class="hint">Your site and domain are yours either way. Leave whenever you like.</p>
+</fieldset>
 <fieldset><legend>Something else?</legend>
 <label class="f" for="b-ask" style="margin-top:-8px"><span>Custom requests <small>Each one is priced individually</small></span></label>
 <div class="ask"><input type="text" id="b-ask" maxlength="120" placeholder="A quote calculator, a members' area..."><button type="button" class="btn" id="b-add">Add</button></div>
@@ -286,7 +295,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 <p class="hint" id="askmsg" role="status"></p>
 </fieldset>
 <div><button type="button" class="link" id="b-reset" style="margin-left:-14px">Start over</button></div>
-<div class="mini"><span>Estimate <b id="total2"></b></span><a class="btn" href="#preview">See preview</a></div>
+<div class="mini"><span>Estimate <b id="total2"></b> <small id="per2"></small></span><a class="btn" href="#preview">See preview</a></div>
 </form>
 <div class="side" id="preview">
 <div class="tools"><b>Your preview</b><div class="seg"><button type="button" id="v-pc" aria-pressed="true">Computer</button><button type="button" id="v-ph" aria-pressed="false">Phone</button></div></div>
@@ -294,8 +303,9 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div class="sum">
 <ul id="lines"></ul>
 <div class="tot"><span id="totlab">Estimated once-off price</span><b id="total" aria-live="polite"></b></div>
+<div class="per" id="per" hidden><span>Hosting and care, every month</span><b id="perv"></b></div>
 <div class="acts"><button type="button" class="btn" id="send">Email this to Jon</button><a class="btn wab" id="sendwa" target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp it</a><button type="button" class="link" id="copy">Copy the details</button></div>
-<p id="sent" role="status">Hosting and the domain are quoted separately. Jon confirms a fixed price before any work starts.</p>
+<p id="sent" role="status">The domain's yearly fee is separate. Jon confirms a fixed price before any work starts.</p>
 </div>
 </div>
 </div>
@@ -345,6 +355,21 @@ section{padding-block:clamp(64px,9vw,128px)}
 </div></section>
 
 <style>
+.yours{background:var(--strong);color:#fff;padding-block:clamp(64px,8vw,112px);overflow:clip;position:relative}
+.yours h2{font-size:clamp(42px,7vw,96px);max-width:11em}
+.yours p{font-size:20px;line-height:1.5;max-width:31em;margin-top:24px}
+.yours svg{position:absolute;right:4%;top:50%;width:clamp(150px,21vw,290px);translate:0 -50%;overflow:visible}
+.yours .shackle{transform-origin:150px 104px;transform:rotate(28deg);transition:transform 1s var(--ease)}
+.yours.shut .shackle{transform:none}
+@media(max-width:1100px){.yours svg{display:none}}
+</style>
+<section class="yours" id="yours" aria-labelledby="yours-h">
+<svg viewBox="0 0 200 220" aria-hidden="true"><path class="shackle" d="M50 104V70A50 50 0 0 1 150 70V104" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><rect x="24" y="100" width="152" height="112" rx="24" fill="var(--accent)"/><circle cx="100" cy="146" r="13" fill="var(--dark)"/><path d="M100 146V178" stroke="var(--dark)" stroke-width="12" stroke-linecap="round"/></svg>
+<div class="wrap"><h2 id="yours-h">Your site and domain are yours. Leave whenever you like.</h2>
+<p>The domain is registered in your name. If you move on, you get your files and the domain goes with you.</p></div>
+</section>
+
+<style>
 .faq{background:#fff}
 .faq .wrap{display:grid;gap:40px 64px}
 .faq dl{margin:0;display:grid;gap:34px 48px}
@@ -355,7 +380,8 @@ section{padding-block:clamp(64px,9vw,128px)}
 <section class="faq" id="questions"><div class="wrap">
 <h2>Before you call</h2>
 <dl>
-<div><dt>Are hosting and the domain included?</dt><dd>They're quoted separately, because it depends on whether you already have them. You'll see the cost before you say yes.</dd></div>
+<div><dt>Do I have to pay every month?</dt><dd>Only if you want me to host it. That's R249 a month and covers hosting, the security certificate, backups, up to 3 email addresses and one small change a month. Otherwise I hand everything over and you run it yourself.</dd></div>
+<div><dt>Who owns the domain?</dt><dd>You do. It's registered in your name, whether I host the site or not. The yearly fee is separate, and you'll see it before you say yes.</dd></div>
 <div><dt>What do you need from me?</dt><dd>Your logo if you have one, a few good photos and the basics about your business. If writing isn't your thing, we'll work out the words together.</dd></div>
 <div><dt>Will it work on a phone?</dt><dd>Yes. Open this site on yours to see how it adapts. Your site will do the same.</dd></div>
 <div><dt>Who actually builds it?</dt><dd>Me, Jon. I've spent more than 15 years delivering software, and you deal with me from the first call to the day it goes live.</dd></div>
@@ -546,7 +572,7 @@ addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimatio
 addEventListener('resize', scrolled);
 
 /* ---------- Build yours: change prices and options here ---------- */
-const PRICES = { base:5000, pagesIncluded:5, extraPage:600 };
+const PRICES = { base:5000, pagesIncluded:5, extraPage:600, hosting:249 }; // hosting is per month
 const PAGES = ['Home','About','Services','Gallery','Contact','Prices','Team','Questions','Reviews','News'];
 const EXTRAS = [
   ['book','Online bookings','Customers pick a day and time',1800],
@@ -562,6 +588,7 @@ const COLOURS = ['#0B62E0','#3B2117','#0B3C49','#B3124E','#5A3FA0','#1E6B3C','#F
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
 const rand = n => 'R' + String(n).replace(/\B(?=(\d{3})+$)/g, n > 9999 ? ' ' : '');
 const files = {logo:null, main:null, gal:[]};
+$('hprice').textContent = `+ ${rand(PRICES.hosting)} a month`;
 let asks = [], base = 'Café', view = 'Home', colour = '#3B2117';
 $('sw').innerHTML = COLOURS.map(c => `<label style="--s:${c}"><input type="radio" name="col" value="${c}" aria-label="Colour ${c}"><i></i></label>`).join('') + `<input type="color" id="b-col" aria-label="Choose your own colour">`;
 $('pgs').innerHTML = PAGES.map((p,i) => `<label><input type="checkbox" id="p-${p}" ${i<5?'checked':''} ${i?'':'disabled'}><span>${p}</span></label>`).join('');
@@ -579,7 +606,7 @@ function read() {
   const lines = [[`Website, ${Math.min(pages.length,PRICES.pagesIncluded)} page${pages.length>1?'s':''}`, PRICES.base]];
   if (over) lines.push([`${over} extra page${over>1?'s':''}`, over*PRICES.extraPage]);
   extras.forEach(e => lines.push([e[1], e[3]]));
-  return { name:v('b-name')||t.ph, head:v('b-head')||t.head, text:v('b-text')||'Tell people who you are, where you are and why they should choose you.', list:list.length?list:t.list, tel:v('b-tel')||'Your number', cta:list.length?'Get in touch':t.cta, pages, extras, has:k => $('x-'+k).checked, lines, total:lines.reduce((a,l) => a+l[1], 0) };
+  return { name:v('b-name')||t.ph, head:v('b-head')||t.head, text:v('b-text')||'Tell people who you are, where you are and why they should choose you.', list:list.length?list:t.list, tel:v('b-tel')||'Your number', cta:list.length?'Get in touch':t.cta, pages, extras, host:document.querySelector('[name=host]:checked')?.value||'', has:k => $('x-'+k).checked, lines, total:lines.reduce((a,l) => a+l[1], 0) };
 }
 const bg = u => u ? ` style="background-image:url('${u}')"` : '';
 const rows = a => `<div class="rows">${a.map(([x,y]) => `<div><span>${esc(x)}</span><b>${esc(y)}</b></div>`).join('')}</div>`;
@@ -607,6 +634,7 @@ function show() {
   pv.querySelector('.wa')?.remove();
   if (s.has('wa')) pv.append(Object.assign(document.createElement('span'), {className:'wa', textContent:'WhatsApp us'}));
   $('lines').innerHTML = s.lines.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('') + asks.map(a => `<li class="q"><span>${esc(a)}</span><span>To be quoted</span></li>`).join('');
+  const care = s.host === 'care'; $('per').hidden = !care; $('perv').textContent = '+ ' + rand(PRICES.hosting); $('per2').textContent = care ? `+ ${rand(PRICES.hosting)} a month` : '';
   $('totlab').textContent = asks.length ? 'Estimated once-off price, before custom requests' : 'Estimated once-off price';
   pv.classList.toggle('mv', s.has('anim') && playing);
   $('total').textContent = $('total2').textContent = rand(s.total);
@@ -631,10 +659,10 @@ $('asks').addEventListener('click', e => { const b = e.target.closest('[data-i]'
 
 /* Remember words and choices on this device only. Pictures are not kept. */
 const TEXT = ['b-name','b-head','b-text','b-list','b-tel'], TICKS = [...PAGES.map(p => 'p-'+p), ...EXTRAS.map(e => 'x-'+e[0])];
-function save() { try { localStorage.setItem('digitalizeme-build', JSON.stringify({base, colour, asks, t:TEXT.map(i => $(i).value), k:TICKS.filter(i => $(i).checked)})); } catch {} }
+function save() { try { localStorage.setItem('digitalizeme-build', JSON.stringify({base, colour, asks, host:document.querySelector('[name=host]:checked')?.id||'', t:TEXT.map(i => $(i).value), k:TICKS.filter(i => $(i).checked)})); } catch {} }
 function load() { try { const d = JSON.parse(localStorage.getItem('digitalizeme-build')); if (!d) return;
   if (trades[d.base]) base = d.base; if (/^#[0-9a-f]{6}$/i.test(d.colour)) colour = d.colour;
-  TEXT.forEach((i,n) => $(i).value = d.t[n]||''); TICKS.forEach(i => $(i).checked = i === 'p-Home' || d.k.includes(i)); if (Array.isArray(d.asks)) asks = d.asks.filter(a => typeof a === 'string').slice(0,MAXASK); listAsks(); } catch {} }
+  TEXT.forEach((i,n) => $(i).value = d.t[n]||''); TICKS.forEach(i => $(i).checked = i === 'p-Home' || d.k.includes(i)); if (d.host === 'h-care' || d.host === 'h-hand') $(d.host).checked = true; if (Array.isArray(d.asks)) asks = d.asks.filter(a => typeof a === 'string').slice(0,MAXASK); listAsks(); } catch {} }
 
 function picture(file) { // resolves to a local link once the browser proves it can draw the picture
   return new Promise((ok,no) => {
@@ -683,12 +711,14 @@ $('sendwa').addEventListener('click', () => { // the link is filled in just befo
   addPending(); $('sendwa').href = waLink(brief().trim());
   $('sent').textContent = 'WhatsApp should open with everything filled in. Press send there.' + (files.logo || files.main || files.gal.length ? ' Then add your logo and photos in the same chat.' : '');
 });
+const lock = new IntersectionObserver(([e]) => $('yours').classList.toggle('shut', !e.isIntersecting && playing), {rootMargin:'0px 0px -35% 0px'}); // padlock springs open as you reach it
+lock.observe($('yours'));
 const covers = new Set(), hideFloat = new IntersectionObserver(es => { es.forEach(e => covers[e.isIntersecting ? 'add' : 'delete'](e.target.id)); $('wafloat').classList.toggle('away', covers.has('contact') || covers.has('build')); }, {rootMargin:'-35% 0px -10% 0px'});
 hideFloat.observe($('build')); hideFloat.observe($('contact'));
 const addPending = () => { if ($('b-ask').value.trim()) addAsk(); }; // typed but not added yet
 function brief() {
   const s = read(), v = id => $(id).value.trim(), pics = [files.logo&&'logo', files.main&&'main photo', files.gal.length&&`${files.gal.length} gallery photo(s)`].filter(Boolean);
-  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Phone: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
+  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Phone: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
 }
 const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos, because email links can\'t carry them.' : '';
 $('send').addEventListener('click', () => {
