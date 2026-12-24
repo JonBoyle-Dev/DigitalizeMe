@@ -24,6 +24,12 @@ Visitors can pause the motion, and it stays off for anyone whose device is set t
 
 Download the repository and open `index.html` in a browser.
 
+## Put it live on cPanel hosting
+
+1. In cPanel, open **Git Version Control**, click **Create** and clone `https://github.com/JonBoyle-Dev/DigitalizeMe.git` into `repositories/DigitalizeMe`.
+2. Click **Manage**, then **Pull or Deploy**, then **Deploy HEAD Commit**. This copies `index.html` into `public_html`, as set in `.cpanel.yml`.
+3. After later changes, click **Update from Remote**, then **Deploy HEAD Commit**.
+
 ## Put it live with GitHub Pages
 
 1. Go to **Settings > Pages**.
