@@ -45,11 +45,12 @@ Everything is in `index.html`.
 | Sample businesses | `trades` in the script |
 | Site colours | `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line |
 | Phone number | `073 038 7838` and `+27730387838` |
+| WhatsApp number | `WHATSAPP` in the script, and `wa.me/27730387838` in the links |
 | Email address | `jonboyle1982@gmail.com` |
 
 ## How enquiries arrive
 
-**Email this to Jon** opens the visitor's own email app with their choices filled in. There is no server or database.
+**WhatsApp it** opens a chat with the visitor's choices filled in. **Email this to Jon** opens the visitor's own email app with their choices filled in. There is no server or database.
 
 - Email links can't carry attachments, so visitors are reminded to attach their logo and photos.
 - Text and choices are remembered in the visitor's own browser. Pictures are not kept.
