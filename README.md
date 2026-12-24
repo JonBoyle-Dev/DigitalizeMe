@@ -53,7 +53,7 @@ Everything is in `index.html`.
 | Site colours | `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line |
 | Phone number | `073 038 7838` and `+27730387838` |
 | WhatsApp number | `WHATSAPP` in the script, and `wa.me/27730387838` in the links |
-| Email address | `jonboyle1982@gmail.com` |
+| Email address | `hello@digitalizeme.co.za` |
 
 ## How enquiries arrive
 
@@ -78,4 +78,4 @@ Use the SVG for print and the PNG for social media.
 
 ## Contact
 
-Jon: 073 038 7838, jonboyle1982@gmail.com
+Jon: 073 038 7838, hello@digitalizeme.co.za

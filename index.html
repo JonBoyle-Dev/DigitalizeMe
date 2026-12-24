@@ -407,7 +407,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 <h2>Call Jon, get online.</h2>
 <div><a class="tel" href="tel:+27730387838">073 038 7838</a></div>
 <div><a class="btn wab" data-wa target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp Jon</a></div>
-<div><a class="mail" href="mailto:jonboyle1982@gmail.com">jonboyle1982@gmail.com</a></div>
+<div><a class="mail" href="mailto:hello@digitalizeme.co.za">hello@digitalizeme.co.za</a></div>
 <footer><svg role="img" aria-label="digitalizeMe"><use href="#logo"></use></svg><span>Websites built in Johannesburg</span></footer>
 </div></section>
 
@@ -723,8 +723,8 @@ function brief() {
 const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos, because email links can\'t carry them.' : '';
 $('send').addEventListener('click', () => {
   addPending();
-  $('sent').textContent = 'Your email app should open with everything filled in. If it doesn\'t, copy the details and send them to jonboyle1982@gmail.com.' + picsNote();
-  location.href = `mailto:jonboyle1982@gmail.com?subject=${encodeURIComponent('Website for '+($('b-name').value.trim()||'my business'))}&body=${encodeURIComponent(brief())}`;
+  $('sent').textContent = 'Your email app should open with everything filled in. If it doesn\'t, copy the details and send them to hello@digitalizeme.co.za.' + picsNote();
+  location.href = `mailto:hello@digitalizeme.co.za?subject=${encodeURIComponent('Website for '+($('b-name').value.trim()||'my business'))}&body=${encodeURIComponent(brief())}`;
 });
 $('copy').addEventListener('click', async () => {
   addPending();
