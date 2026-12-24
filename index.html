@@ -274,6 +274,9 @@ section{padding-block:clamp(64px,9vw,128px)}
 .sum li{display:flex;justify-content:space-between;gap:16px}.sum li span:last-child{white-space:nowrap}
 .tot{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;border-top:1px solid #ffffff40;padding-top:14px;font-weight:600}
 .tot b{font:700 clamp(38px,5vw,54px)/1 var(--head);letter-spacing:-.04em;color:var(--accent)}
+.mk .enq{display:grid;gap:14px;border-top:1px solid #ffffff40;padding-top:18px}.enq h3{font-size:24px}.enq .two{display:grid;gap:14px}@media(min-width:560px){.enq .two{grid-template-columns:1fr 1fr}}
+.enq label{display:grid;gap:6px;font-weight:600;font-size:16px}.enq input{width:100%;min-height:50px;padding:8px 14px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:500 17px 'Instrument Sans',system-ui,sans-serif}.enq .hp{position:absolute;left:-9999px}.enq a{color:#fff}
+.enq .btn:hover{transform:none}.enq .btn[disabled]{opacity:.6;cursor:default}.enq .say{font-size:17px;font-weight:600;color:#fff}.enq .say:empty{display:none}
 .sum .acts{display:flex;flex-wrap:wrap;gap:10px}
 .sum .link{color:#fff}.sum p{font-size:15px;color:#D5D8EA;line-height:1.45}
 .mini{position:sticky;bottom:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:16px;background:var(--dark);color:#fff;font-weight:600}
@@ -329,7 +332,16 @@ section{padding-block:clamp(64px,9vw,128px)}
 <ul id="lines"></ul>
 <div class="tot"><span id="totlab">Estimated once-off price</span><b id="total" aria-live="polite"></b></div>
 <div class="per" id="per" hidden><span>Hosting and care, every month</span><b id="perv"></b></div>
-<div class="acts"><button type="button" class="btn" id="send">Email this to Jon</button><a class="btn wab" id="sendwa" target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp it</a><button type="button" class="link" id="copy">Copy the details</button></div>
+<form class="enq" id="enq" novalidate>
+<h3>Send it to Jon</h3>
+<label for="e-name">Your name<input type="text" id="e-name" maxlength="80" autocomplete="name"></label>
+<div class="two"><label for="e-mail">Email<input type="email" id="e-mail" maxlength="150" autocomplete="email"></label><label for="e-tel">Phone or WhatsApp<input type="tel" id="e-tel" maxlength="30" autocomplete="tel"></label></div>
+<div class="hp" aria-hidden="true"><label for="e-fax">Leave this empty<input type="text" id="e-fax" tabindex="-1" autocomplete="off"></label></div>
+<div><button type="submit" class="btn" id="send">Send to Jon</button></div>
+<p class="say" id="esay" role="status"></p>
+<p>Jon gets your name, your email or phone number, and everything you've added above, including your pictures. He'll only use them to answer you and quote. <a href="privacy.html">Privacy</a></p>
+</form>
+<div class="acts"><a class="btn wab" id="sendwa" target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp it instead</a><button type="button" class="link" id="copy">Copy the details</button></div>
 <p id="sent" role="status">The domain's yearly fee is separate. Jon confirms a fixed price before any work starts.</p>
 </div>
 </div>
@@ -674,7 +686,7 @@ const MAXASK = 6;
 function listAsks() { $('asks').innerHTML = asks.map((a,i) => `<li><span>${esc(a)}</span><button type="button" data-i="${i}" aria-label="Remove: ${esc(a)}">Remove</button></li>`).join(''); }
 function addAsk() {
   const v = $('b-ask').value.trim(); if (!v) { $('b-ask').focus(); return; }
-  if (asks.length >= MAXASK) { $('askmsg').textContent = `That's ${MAXASK} already. Put the rest in your email to Jon.`; return; }
+  if (asks.length >= MAXASK) { $('askmsg').textContent = `That's ${MAXASK} already. Tell Jon the rest when he replies.`; return; }
   asks.push(v); $('b-ask').value = ''; $('askmsg').textContent = 'Added. Jon will quote it separately.'; listAsks(); show(); save();
 }
 $('b-add').addEventListener('click', () => { addAsk(); $('b-ask').focus(); });
@@ -742,13 +754,46 @@ hideFloat.observe($('build')); hideFloat.observe($('contact'));
 const addPending = () => { if ($('b-ask').value.trim()) addAsk(); }; // typed but not added yet
 function brief() {
   const s = read(), v = id => $(id).value.trim(), pics = [files.logo&&'logo', files.main&&'main photo', files.gal.length&&`${files.gal.length} gallery photo(s)`].filter(Boolean);
-  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Phone: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
+  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Type: ${base}`,`Phone to show on the site: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
 }
-const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos, because email links can\'t carry them.' : '';
-$('send').addEventListener('click', () => {
-  addPending();
-  $('sent').textContent = 'Your email app should open with everything filled in. If it doesn\'t, copy the details and send them to hello@digitalizeme.co.za.' + picsNote();
-  location.href = `mailto:hello@digitalizeme.co.za?subject=${encodeURIComponent('Website for '+($('b-name').value.trim()||'my business'))}&body=${encodeURIComponent(brief())}`;
+const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos too.' : '';
+
+/* Send to Jon: send.php emails the brief and pictures to hello@digitalizeme.co.za */
+async function shrink(url, name, png) { // smaller copies, so they fit in an email
+  const im = new Image(); im.src = url; await im.decode();
+  let side = png ? 1000 : 1500, blob;
+  for (let n = 0; n < 5; n++, side *= .7) {
+    const w = im.naturalWidth || 800, h = im.naturalHeight || 800, k = Math.min(1, side / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w*k)); c.height = Math.max(1, Math.round(h*k));
+    const x = c.getContext('2d'); if (!png) { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); } x.drawImage(im, 0, 0, c.width, c.height);
+    blob = await new Promise(ok => c.toBlob(ok, png ? 'image/png' : 'image/jpeg', .8));
+    if (blob && blob.size < 650000) break;
+  }
+  if (!blob) throw 0;
+  return [blob, name + (png ? '.png' : '.jpg')];
+}
+const say = (t, mail) => { $('esay').textContent = t; if (mail) { const a = document.createElement('a'); a.href = `mailto:hello@digitalizeme.co.za?subject=${encodeURIComponent('Website for '+($('b-name').value.trim()||'my business'))}&body=${encodeURIComponent(brief())}`; a.id = 'e-alt'; a.textContent = 'Email it yourself'; $('esay').append(' ', a, ', or use WhatsApp below.' + picsNote()); } };
+let sending = false;
+$('enq').addEventListener('submit', async e => {
+  e.preventDefault(); if (sending) return;
+  const v = id => $(id).value.trim(), stop = (id, t) => { say(t); $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
+  ['e-name','e-mail','e-tel'].forEach(i => $(i).removeAttribute('aria-invalid'));
+  if (!v('e-name')) return stop('e-name', 'Please add your name.');
+  if (!v('e-mail') && !v('e-tel')) return stop('e-mail', 'Please add an email address or phone number, so Jon can answer you.');
+  if (v('e-mail') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('e-mail'))) return stop('e-mail', 'Please check your email address.');
+  if (v('e-tel') && !/^\+?[0-9 ()\-]{7,}$/.test(v('e-tel'))) return stop('e-tel', 'Please check your phone number.');
+  sending = true; $('send').disabled = true; $('send').textContent = 'Sending...'; say(''); addPending();
+  try {
+    const f = new FormData(), pics = [files.logo && [files.logo,'logo',true], files.main && [files.main,'main-photo'], ...files.gal.map((u,i) => [u,`gallery-${i+1}`])].filter(Boolean);
+    for (const [k,val] of [['name',v('e-name')],['email',v('e-mail')],['phone',v('e-tel')],['business',v('b-name')],['company_fax',v('e-fax')],['photos',pics.length],['brief',brief().split('\n').slice(2).filter(l => !l.startsWith("I'll attach")).join('\n').trim()]]) f.append(k, val);
+    for (const r of await Promise.allSettled(pics.map(x => shrink(...x)))) if (r.status === 'fulfilled') f.append('pics[]', ...r.value);
+    const stopAt = new AbortController(), t = setTimeout(() => stopAt.abort(), 60000);
+    const res = await fetch('send.php', {method:'POST', body:f, signal:stopAt.signal}); clearTimeout(t);
+    const d = await res.json().catch(() => ({}));
+    if (res.ok && d.ok) { say(`Sent. Thanks, ${v('e-name')}. Jon will be in touch.`); $('enq').reset(); }
+    else say(d.message || 'It didn\'t send.', res.status !== 422);
+  } catch { say('It didn\'t send. Check your connection and try again.', true); }
+  sending = false; $('send').disabled = false; $('send').textContent = 'Send to Jon';
 });
 $('copy').addEventListener('click', async () => {
   addPending();

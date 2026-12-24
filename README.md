@@ -37,7 +37,7 @@ Download the repository and open `index.html` in a browser.
 2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 3. To use your own domain, add it under **Custom domain** on the same page and follow GitHub's DNS steps.
 
-Any other static host works too. Upload `index.html`, `privacy.html`, `robots.txt`, `sitemap.xml`, `images` and `samples` to the web root.
+Any other static host works too. Upload `index.html`, `send.php`, `privacy.html`, `robots.txt`, `sitemap.xml`, `images` and `samples` to the web root.
 
 ## Change things
 
@@ -49,6 +49,7 @@ The main page is all in `index.html`. The other files are:
 | `images/share.jpg` | The picture shown when the link is shared on WhatsApp or Facebook |
 | `images/sample-plumber.jpg` | Picture of the sample site |
 | `privacy.html` | Privacy note |
+| `send.php` | Emails price builder enquiries to hello@digitalizeme.co.za. It needs PHP hosting, so it works on cPanel but not on GitHub Pages, where visitors are offered email or WhatsApp instead |
 | `robots.txt`, `sitemap.xml` | Help Google find the site |
 
 In `index.html`:
