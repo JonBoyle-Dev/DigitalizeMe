@@ -39,7 +39,7 @@ Download the repository and open `index.html` in a browser.
 2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 3. To use your own domain, add it under **Custom domain** on the same page and follow GitHub's DNS steps.
 
-Any other static host works too. Upload `index.html`, `send.php`, `privacy.html`, `trades.css`, `robots.txt`, `sitemap.xml`, `images`, `samples`, `plumbers`, `salons`, `guesthouses` and `startups` to the web root.
+Any other static host works too. Upload `index.html`, `404.html`, `send.php`, `count.php`, `stats.php`, `count.js`, `privacy.html`, `trades.css`, `robots.txt`, `sitemap.xml`, `images`, `samples`, `plumbers`, `salons`, `guesthouses` and `startups` to the web root.
 
 ## Change things
 
@@ -57,6 +57,9 @@ The main page is all in `index.html`. The other files are:
 | `startups` | Chrome extensions and first versions (MVPs) for start-ups. Also styled by `trades.css` |
 | `privacy.html` | Privacy note |
 | `send.php` | Emails enquiries from both forms to hello@digitalizeme.co.za. It needs PHP hosting, so it works on cPanel but not on GitHub Pages, where visitors are offered email or WhatsApp instead |
+| `404.html` | Shown when a link is wrong. The last line of `.cpanel.yml` adds one line to `.htaccess` so the server uses it, and leaves the rest of that file alone |
+| `count.js`, `count.php` | The visitor counter. If you edit `count.js`, raise the number in `count.js?v=1` on every page. A new page needs the same script line, and its address added to `PAGES` in `count.php` and `stats.php` |
+| `stats.php` | Private page with the visitor numbers |
 | `robots.txt`, `sitemap.xml` | Help Google find the site |
 
 In `index.html`:
@@ -89,6 +92,14 @@ Text and choices are remembered in the visitor's own browser. Pictures and conta
 The price shown is an estimate. Hosting and social media posts are optional and shown as a separate monthly amount. The domain's yearly fee and custom requests are quoted separately.
 
 The only outside request the page makes is to Google Fonts.
+
+## Visitor numbers
+
+Open https://digitalizeme.co.za/stats.php and press **Email Jon the link**. The link in that email signs in the phone or computer you open it on for a year, and stops visits from it being counted.
+
+- To see which advert or post works, end its link with a tag, such as `https://digitalizeme.co.za/?from=facebook-post`.
+- The counter uses no cookies and keeps only daily totals, in `digitalizeme-data/visits.json`, outside the public folder. Totals older than 400 days are deleted. `privacy.html` says this too, so keep the two in step.
+- If someone else gets the sign-in link, delete `digitalizeme-data/stats-key` in cPanel's File Manager and ask for a new link. The old one stops working.
 
 ## Logo files
 

@@ -919,6 +919,7 @@ async function deliver(f) { // posts to send.php and returns what happened
   const stopAt = new AbortController(), t = setTimeout(() => stopAt.abort(), 60000);
   try {
     const res = await fetch('send.php', {method:'POST', body:f, signal:stopAt.signal}), d = await res.json().catch(() => ({}));
+    if (res.ok && d.ok) window.countAction?.('enquiry');
     return {ok:res.ok && d.ok, status:res.status, message:d.message || 'It didn\'t send.'};
   } finally { clearTimeout(t); }
 }
@@ -987,5 +988,6 @@ calm.addEventListener('change', () => setMotion(!calm.matches));
 draw(); setMotion(playing); restPointer(); sizer.observe($('hero')); seen.observe($('hero')); cycle();
 }
 </script>
+<script src="/count.js?v=1"></script>
 </body>
 </html>

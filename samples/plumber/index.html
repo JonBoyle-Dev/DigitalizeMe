@@ -245,4 +245,5 @@ try{const s=JSON.parse(sessionStorage.getItem('otter')||'[]');F.forEach((e,i)=>{
 $('#f').addEventListener('input',()=>{try{sessionStorage.setItem('otter',JSON.stringify(F.map(e=>e.value)))}catch{}});
 $('#f').addEventListener('submit',e=>{e.preventDefault();const[n,s,j,m]=F.map(x=>x.value.trim());$('#c-txt').textContent=`Hi, it's ${n} in ${s}.\nProblem: ${j}${m?'\n'+m:''}`;$('#c-out').hidden=false;$('#c-out').focus();$('#c-out').scrollIntoView({block:'nearest'})});
 }</script>
+<script src="/count.js?v=1"></script>
 </body></html>
