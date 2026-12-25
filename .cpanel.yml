@@ -3,9 +3,10 @@ deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/cp index.html send.php privacy.html trades.css robots.txt sitemap.xml $DEPLOYPATH
-    - /bin/mkdir -p $DEPLOYPATH/images $DEPLOYPATH/samples/plumber $DEPLOYPATH/plumbers $DEPLOYPATH/salons $DEPLOYPATH/guesthouses
+    - /bin/mkdir -p $DEPLOYPATH/images $DEPLOYPATH/samples/plumber $DEPLOYPATH/plumbers $DEPLOYPATH/salons $DEPLOYPATH/guesthouses $DEPLOYPATH/startups
     - /bin/cp images/*.jpg $DEPLOYPATH/images/
     - /bin/cp samples/plumber/index.html $DEPLOYPATH/samples/plumber/
     - /bin/cp plumbers/index.html $DEPLOYPATH/plumbers/
     - /bin/cp salons/index.html $DEPLOYPATH/salons/
     - /bin/cp guesthouses/index.html $DEPLOYPATH/guesthouses/
+    - /bin/cp startups/index.html $DEPLOYPATH/startups/

@@ -39,7 +39,7 @@ Download the repository and open `index.html` in a browser.
 2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 3. To use your own domain, add it under **Custom domain** on the same page and follow GitHub's DNS steps.
 
-Any other static host works too. Upload `index.html`, `send.php`, `privacy.html`, `trades.css`, `robots.txt`, `sitemap.xml`, `images`, `samples`, `plumbers`, `salons` and `guesthouses` to the web root.
+Any other static host works too. Upload `index.html`, `send.php`, `privacy.html`, `trades.css`, `robots.txt`, `sitemap.xml`, `images`, `samples`, `plumbers`, `salons`, `guesthouses` and `startups` to the web root.
 
 ## Change things
 
@@ -54,6 +54,7 @@ The main page is all in `index.html`. The other files are:
 | `images/work-*.jpg` | Pictures of the two real sites |
 | `images/post-*.jpg` | Sample social posts |
 | `plumbers`, `salons`, `guesthouses` | A page for each trade, styled by `trades.css`. They show prices too, so check them when a price changes |
+| `startups` | Chrome extensions and first versions (MVPs) for start-ups. Also styled by `trades.css` |
 | `privacy.html` | Privacy note |
 | `send.php` | Emails enquiries from both forms to hello@digitalizeme.co.za. It needs PHP hosting, so it works on cPanel but not on GitHub Pages, where visitors are offered email or WhatsApp instead |
 | `robots.txt`, `sitemap.xml` | Help Google find the site |
