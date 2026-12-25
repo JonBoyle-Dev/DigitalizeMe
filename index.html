@@ -96,7 +96,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .under button:hover{background:#ffffff40}
 @media(min-width:960px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
 @media(max-width:959px){.win{--ry:-9deg;--rx:5deg;--rz:1deg}}
-@media(max-width:520px){.sn span{display:none}.top nav{width:100%;justify-content:space-between;gap:0 8px;font-size:15px}.site{padding:16px}.cards li{padding:11px 10px;font-size:13px}.scene{perspective:1100px}}
+@media(max-width:520px){.sn span{display:none}.site{padding:16px}.cards li{padding:11px 10px;font-size:13px}.scene{perspective:1100px}}
 
 @keyframes sway{50%{transform:skewX(-5deg) translateX(9px)}}
 @keyframes flow{to{stroke-dashoffset:-72}}
@@ -108,13 +108,22 @@ section{padding-block:clamp(64px,9vw,128px)}
 .turn{animation:turn 5s ease-in-out infinite alternate;transform-origin:120px 120px}
 .fall{animation:fall 7s linear infinite}
 .lamp{animation:lamp 5s ease-in-out infinite alternate}
-@media(max-width:740px){.top .hw{display:none}}@media(max-width:379px){.top nav a[href="#contact"]{display:none}} /* the bar at the bottom covers it on small phones */
+.burger{display:none}
+@media(max-width:900px){ /* phone menu. Without JavaScript the links simply wrap */
+.top{position:relative;z-index:12;column-gap:12px}.top svg{width:min(230px,60vw)}.top nav{flex-wrap:wrap}
+.burger:not([hidden]){display:grid;place-items:center;width:48px;height:48px;margin-right:-10px;padding:0;border:0;border-radius:12px;background:none;color:#fff;cursor:pointer}.burger:hover{background:#ffffff1f}
+.burger i{grid-area:1/1;width:26px;height:3px;border-radius:2px;background:currentColor;transition:transform .2s,opacity .2s}.burger i:nth-child(1){transform:translateY(-8px)}.burger i:nth-child(3){transform:translateY(8px)}
+.burger[aria-expanded=true] i:nth-child(1){transform:rotate(45deg)}.burger[aria-expanded=true] i:nth-child(2){opacity:0}.burger[aria-expanded=true] i:nth-child(3){transform:rotate(-45deg)}
+.burger:not([hidden])~nav{position:absolute;left:12px;right:12px;top:calc(100% - 10px);display:none;padding:8px 20px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 24px 60px #000a}
+.burger[aria-expanded=true]:not([hidden])~nav{display:grid;gap:0}.burger:not([hidden])~nav a{min-height:54px;font-size:19px;font-weight:600}.burger:not([hidden])~nav a+a{border-top:1px solid #D3DDEA}
+}
 </style>
 <div class="hero" id="hero">
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="wrap top">
 <a href="#main" aria-label="digitalizeMe home"><svg aria-hidden="true"><use href="#logo"></use></svg></a>
-<nav aria-label="Main"><a href="#price">Price</a><a href="#build">Build yours</a><a href="#work" class="hw">My work</a><a href="#how" class="hw">How it works</a><a href="startups/">Start-ups</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+<button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu" hidden><i></i><i></i><i></i></button>
+<nav aria-label="Main" id="menu"><a href="#price">Price</a><a href="#build">Build yours</a><a href="#work" class="hw">My work</a><a href="#how" class="hw">How it works</a><a href="startups/">Start-ups</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main" class="wrap grid">
 <div>
@@ -561,6 +570,16 @@ section{padding-block:clamp(64px,9vw,128px)}
 <script>
 {
 const $ = id => document.getElementById(id);
+
+/* phone menu */
+{
+  const b = $('burger'), set = on => b.setAttribute('aria-expanded', on), open = () => b.getAttribute('aria-expanded') === 'true';
+  b.hidden = false;
+  b.addEventListener('click', () => set(!open()));
+  $('menu').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', e => { if (open() && !e.target.closest('.top')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && open()) { set(false); b.focus(); } });
+}
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
 let playing = !calm.matches, touched = false;
