@@ -13,9 +13,11 @@ It's plain HTML, CSS and JavaScript, with no build step and nothing to install. 
 
 ## What's on the page
 
+- **Real sites, photo and short form:** two live sites Jon built, his photo, and a "Just ask Jon" form that asks for a name, number and business.
 - **Live sample:** visitors type a business name, pick a trade and watch a sample site build itself in 3D.
 - **Sample site:** a link to a finished five-page site for a made-up plumber.
 - **Build yours, see the price:** visitors choose pages and extras, add their logo, photos, text and colour, and see a preview and running estimate. They can also add custom requests, which are quoted individually.
+- **Social posts:** sample posts and the monthly plans.
 - **How it works:** a scroll-driven story from sketch to live site.
 - **Questions and contact details.**
 
@@ -37,7 +39,7 @@ Download the repository and open `index.html` in a browser.
 2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 3. To use your own domain, add it under **Custom domain** on the same page and follow GitHub's DNS steps.
 
-Any other static host works too. Upload `index.html`, `send.php`, `privacy.html`, `robots.txt`, `sitemap.xml`, `images` and `samples` to the web root.
+Any other static host works too. Upload `index.html`, `send.php`, `privacy.html`, `trades.css`, `robots.txt`, `sitemap.xml`, `images`, `samples`, `plumbers`, `salons` and `guesthouses` to the web root.
 
 ## Change things
 
@@ -48,8 +50,12 @@ The main page is all in `index.html`. The other files are:
 | `samples/plumber/index.html` | The Otter & Elbow sample site. Google is asked not to list it |
 | `images/share.jpg` | The picture shown when the link is shared on WhatsApp or Facebook |
 | `images/sample-plumber.jpg` | Picture of the sample site |
+| `images/jon.jpg` | Jon's photo, square. Replace it with a file of the same name to change it |
+| `images/work-*.jpg` | Pictures of the two real sites |
+| `images/post-*.jpg` | Sample social posts |
+| `plumbers`, `salons`, `guesthouses` | A page for each trade, styled by `trades.css`. They show prices too, so check them when a price changes |
 | `privacy.html` | Privacy note |
-| `send.php` | Emails price builder enquiries to hello@digitalizeme.co.za. It needs PHP hosting, so it works on cPanel but not on GitHub Pages, where visitors are offered email or WhatsApp instead |
+| `send.php` | Emails enquiries from both forms to hello@digitalizeme.co.za. It needs PHP hosting, so it works on cPanel but not on GitHub Pages, where visitors are offered email or WhatsApp instead |
 | `robots.txt`, `sitemap.xml` | Help Google find the site |
 
 In `index.html`:
@@ -58,18 +64,20 @@ In `index.html`:
 |---|---|
 | Starting price, pages included, price per extra page | `PRICES` in the script, then search for `R5000` to update the wording |
 | Monthly hosting price | `PRICES.hosting` in the script, then search for `R249` in the questions section |
-| Extras and their prices | `EXTRAS` in the script |
+| Extras and their prices | `EXTRAS` in the script. A price of 0 shows as "Included" |
 | Social media plans and their monthly prices | `SOCIAL` in the script, then search for `R950` in the questions section |
 | Pages visitors can choose | `PAGES` in the script. A new page also needs an entry in `VIEWS` |
 | Maximum number of custom requests | `MAXASK` in the script |
 | Sample businesses | `trades` in the script |
 | Site colours | `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line |
 | WhatsApp number | `WHATSAPP` in the script, and `wa.me/27730387838` in the links |
+| Phone number shown on the site | `073 038 7838` and `tel:+27730387838`, also in the trade pages |
 | Email address | `hello@digitalizeme.co.za` |
 
 ## How enquiries arrive
 
 - **Send to Jon** emails hello@digitalizeme.co.za with the visitor's name, contact details and choices. Their logo and photos are attached, up to 8 pictures. `send.php` does this, and Reply goes to the visitor if they gave an email address.
+- **Just ask Jon** uses the same `send.php`, with only a name, number and business.
 - **WhatsApp it instead** opens a chat with the choices filled in. The visitor adds their pictures and presses send.
 - If sending fails, visitors are offered email or WhatsApp.
 

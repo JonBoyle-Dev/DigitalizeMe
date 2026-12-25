@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>digitalizeMe: websites from R5000</title>
+<title>Websites for Joburg businesses from R5000 | digitalizeMe</title>
 <meta name="claude:search" content="The digitalizeMe website: a one-page site for a Johannesburg website builder. A 3D browser window assembles sample sites in layers; visitors type their business name and pick a trade to change it. A price builder lets visitors choose pages and extras, add a logo, photos and text, and see a live preview with a running estimate. Covers the R5000 price, how it works, questions and contact. Dark, modern tech look with motion.">
-<meta name="description" content="digitalizeMe builds websites for Joburg businesses, from R5000 for up to 5 pages. You deal directly with Jon, the person building it.">
+<meta name="description" content="Websites for Joburg businesses, from R5000 for up to 5 pages. First draft in under 2 weeks. You deal directly with Jon Boyle, the person building it.">
 <meta property="og:title" content="Your business called. It wants a website.">
 <meta property="og:description" content="Websites from R5000 for up to 5 pages. Built in Joburg by digitalizeMe.">
 <meta property="og:type" content="website">
@@ -19,6 +19,9 @@
 <meta name="theme-color" content="#081223">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 role=%22img%22 aria-label=%22digitalizeMe%22 viewBox=%220 0 280 280%22%3E%3Crect width=%22280%22 height=%22280%22 rx=%2264%22 fill=%22%23081223%22%3E%3C/rect%3E%3Cg transform=%22translate(39 90)%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M0 0H40A50 50 0 0 1 40 100H0ZM22 22V78H40A28 28 0 0 0 40 22ZM102 0H124V100H102ZM180 0H202V100H180Z%22 fill=%22%23fff%22%3E%3C/path%3E%3Cpath d=%22M129 0L152 34L175 0V36L152 70L129 36Z%22 fill=%22%237CCBFF%22%3E%3C/path%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Geist+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://digitalizeme.co.za/#business","name":"digitalizeMe","url":"https://digitalizeme.co.za/","description":"Websites for Joburg businesses, from R5000 for up to 5 pages.","image":"https://digitalizeme.co.za/images/share.jpg","telephone":"+27730387838","email":"hello@digitalizeme.co.za","priceRange":"From R5000","address":{"@type":"PostalAddress","addressLocality":"Johannesburg","addressRegion":"Gauteng","addressCountry":"ZA"},"areaServed":{"@type":"City","name":"Johannesburg"},"founder":{"@type":"Person","name":"Jon Boyle"},"makesOffer":{"@type":"Offer","priceCurrency":"ZAR","price":"5000","itemOffered":{"@type":"Service","name":"Website design, up to 5 pages"}}}
+</script>
 <style>
 :root{color-scheme:light;--ink:#0C1418;--dark:#081223;--accent:#7CCBFF;--strong:#0B62E0;--pop:#FF7A5C;--pale:#EDF3FA;--mark:var(--strong);--ease:cubic-bezier(.2,.8,.2,1);--head:'Outfit',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -68,6 +71,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .chips input:checked+span{background:#fff;color:var(--ink)}
 .chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
 
+.by{display:inline-flex;align-items:center;gap:14px;margin-top:30px;text-decoration:none;font-size:16px;line-height:1.35}.by img{border-radius:50%;flex:none}.by b{display:block;font-weight:600;font-size:17px}.by:hover b{text-decoration:underline}
 .scene{perspective:1500px;padding:20px 0 34px}
 .win{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,7deg)) rotateY(var(--ry,-17deg)) rotateZ(var(--rz,2deg));transition:transform .5s var(--ease);max-width:600px;margin:auto}
 .win>*{transform-style:preserve-3d}
@@ -109,7 +113,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="wrap top">
 <a href="#main" aria-label="digitalizeMe home"><svg aria-hidden="true"><use href="#logo"></use></svg></a>
-<nav aria-label="Main"><a href="#price">Price</a><a href="#build">Build yours</a><a href="#how" class="hw">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#price">Price</a><a href="#build">Build yours</a><a href="#work" class="hw">My work</a><a href="#how" class="hw">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main" class="wrap grid">
 <div>
@@ -118,8 +122,9 @@ section{padding-block:clamp(64px,9vw,128px)}
 <form class="try" id="try">
 <div><label for="biz">What's your business called?</label><input type="text" id="biz" maxlength="28" autocomplete="organization"></div>
 <fieldset><legend>What do you do?</legend><div class="chips" id="chips"></div></fieldset>
-<div class="herogo"><button class="btn" type="submit">Price up my site</button><a class="btn ghost" href="#sample">See a sample site</a></div>
+<div class="herogo"><button class="btn" type="submit">Price up my site</button><a class="btn ghost" href="#ask">Just ask Jon</a></div>
 </form>
+<a class="by" href="#jon"><img src="images/jon.jpg" width="56" height="56" alt=""><span><b>Built by Jon Boyle</b>More than 15 years delivering software</span></a>
 </div>
 <div>
 <div class="scene" id="scene">
@@ -140,6 +145,63 @@ section{padding-block:clamp(64px,9vw,128px)}
 </div>
 
 <style>
+.work{padding-bottom:clamp(56px,7vw,96px)}
+.work .intro{font-size:19px;margin-top:16px;max-width:36em}
+.work ul{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;gap:40px 36px}
+.work .shot{display:block;border-radius:16px;overflow:hidden;background:var(--dark);box-shadow:0 24px 60px -20px #08122366;transition:transform .3s var(--ease)}.work .shot:hover{transform:translateY(-4px)}
+.work .b{display:flex;gap:7px;padding:12px 16px}.work .b i{width:10px;height:10px;border-radius:50%;background:#ffffff59}
+.work img{display:block;width:100%;height:auto}
+.work h3{font-size:26px;margin:24px 0 6px}.work li p{max-width:32em}.work li p a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--strong)}
+@media(min-width:760px){.work ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="work" id="work" aria-labelledby="work-h"><div class="wrap">
+<h2 id="work-h">Real sites. Go and poke them.</h2>
+<p class="intro">I built both of these, and they're live right now.</p>
+<ul>
+<li><a class="shot" href="https://www.gummigardens.co.za" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="b"><i></i><i></i><i></i></div><img src="images/work-gummi-gardens.jpg" width="1000" height="563" loading="lazy" alt=""></a>
+<h3>Gummi Gardens Daycare</h3><p>A daycare in Radiokop. Parents can look through the classes, meet the team and start a WhatsApp chat.</p><p><a href="https://www.gummigardens.co.za" target="_blank" rel="noopener">Visit gummigardens.co.za</a></p></li>
+<li><a class="shot" href="https://jtctech.co.za/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><div class="b"><i></i><i></i><i></i></div><img src="images/work-jtc-tech.jpg" width="1000" height="563" loading="lazy" alt=""></a>
+<h3>JTC Tech</h3><p>My own coaching business, with free guides, quizzes and tools people can use straight from the site.</p><p><a href="https://jtctech.co.za/" target="_blank" rel="noopener">Visit jtctech.co.za</a></p></li>
+</ul>
+</div></section>
+
+<style>
+.jon{background:var(--dark);color:#fff}
+.jon .wrap{display:grid;gap:44px 72px;align-items:center}
+.jon .me{display:grid;gap:26px;justify-items:start}
+.jon .me img{display:block;width:clamp(150px,20vw,230px);height:auto;border-radius:28px}
+.jon .me p{font-size:19px;max-width:30em;margin-top:16px}
+.jon .me a{font-weight:600;white-space:nowrap}
+.quick{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(24px,3vw,40px);display:grid;gap:16px;position:relative}
+.quick h3{font-size:clamp(28px,3vw,36px);letter-spacing:-.03em}
+.quick label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.quick input{width:100%;min-height:52px;padding:8px 15px;border:1.5px solid #8389A8;border-radius:12px;background:#fff;color:var(--ink);font:500 17px 'Instrument Sans',system-ui,sans-serif}
+.quick input:focus-visible{outline:3px solid var(--strong);outline-offset:2px}
+.quick .btn{background:var(--strong);color:#fff;width:100%}.quick .btn:hover{background:var(--dark);transform:none}.quick .btn[disabled]{opacity:.6;cursor:default}
+.quick .hp{position:absolute;left:-9999px}.quick .say{font-weight:600}.quick .say:empty{display:none}.quick .fine{font-size:15px;color:#4A4E66;line-height:1.45}
+@media(min-width:900px){.jon .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+</style>
+<section class="jon" id="jon" aria-labelledby="jon-h"><div class="wrap">
+<div class="me"><img src="images/jon.jpg" width="540" height="540" loading="lazy" alt="Jon Boyle">
+<div><h2 id="jon-h">Hi, I'm Jon Boyle</h2>
+<p>I've spent more than 15 years delivering software. Now I build websites for Joburg businesses. You talk to me, I build it, and I'm still the one who answers when you message.</p>
+<p>Prefer to talk? Call me on <a href="tel:+27730387838">073 038 7838</a>.</p></div></div>
+<form class="quick" id="ask" novalidate>
+<h3>Just ask Jon</h3>
+<label for="q-name">Your name<input type="text" id="q-name" maxlength="80" autocomplete="name"></label>
+<label for="q-tel">Phone or WhatsApp number<input type="tel" id="q-tel" maxlength="30" autocomplete="tel"></label>
+<label for="q-biz">What's your business?<input type="text" id="q-biz" maxlength="60" autocomplete="organization"></label>
+<div class="hp" aria-hidden="true"><label for="q-fax">Leave this empty<input type="text" id="q-fax" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" class="btn" id="q-send">Ask Jon to contact me</button>
+<p class="say" id="q-say" role="status"></p>
+<p class="fine">Jon uses this to contact you about your website, nothing else. <a href="privacy.html">Privacy</a></p>
+</form>
+</div></section>
+
+<style>
+.deal{list-style:none;margin:clamp(44px,6vw,72px) 0 0;padding:0;display:grid;gap:24px 36px}
+.deal li{border-top:3px solid var(--strong);padding-top:16px}.deal h3{margin-bottom:6px}.deal p{font-size:16px;line-height:1.5}
+@media(min-width:560px){.deal{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1000px){.deal{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .price .head{display:grid;gap:24px 64px;align-items:end}
 .price h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em}
 .num{font:700 clamp(96px,17vw,232px)/.84 var(--head);letter-spacing:-.06em;margin:14px 0 0 -.045em;color:var(--strong)}
@@ -160,6 +222,12 @@ section{padding-block:clamp(64px,9vw,128px)}
 <p class="say"><b>For up to 5 pages</b>Need more pages, bookings or an online shop? Add them below and see what it comes to.</p>
 </div>
 <ul class="pages" id="pages"></ul>
+<ul class="deal">
+<li><h3>First draft in under 2 weeks</h3><p>You see something real quickly, then tell me what to change.</p></li>
+<li><h3>Half now, half later</h3><p>You pay 50% to start and 50% before it goes live.</p></li>
+<li><h3>Two rounds of changes</h3><p>They're part of the price, so you can change your mind.</p></li>
+<li><h3>WhatsApp button included</h3><p>One tap and your customer is chatting to you.</p></li>
+</ul>
 </div></section>
 
 <style>
@@ -175,8 +243,35 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div><h2 id="eg-h">Have a click around</h2>
 <p>This is a five-page plumber's site. Tap a room in the house and it tells you what to do about the leak, then who to call.</p>
 <a class="btn" href="samples/plumber/">Open the sample site</a>
-<small>I made up the business to show you what's possible. The house drawing and WhatsApp buttons are extras.</small></div>
+<small>I made up the business to show you what's possible. The house drawing is an extra. The WhatsApp button is included.</small></div>
 <figure><a href="samples/plumber/" tabindex="-1" aria-hidden="true"><div class="b"><i></i><i></i><i></i></div><img src="images/sample-plumber.jpg" width="1200" height="800" loading="lazy" alt=""></a></figure>
+</div></section>
+
+<style>
+.soc .top2{display:grid;gap:18px 64px;align-items:end}
+.soc .top2 p{font-size:19px;max-width:32em}
+.posts{list-style:none;margin:clamp(32px,4vw,52px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.posts img{display:block;width:100%;height:auto;border-radius:16px}
+.soc .note{font-size:15px;color:#4A4E66;margin-top:14px}
+.plans{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:14px}
+.plans li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:20px 22px;border-radius:18px;background:var(--pale)}
+.plans p{grid-column:1;font-size:16px;line-height:1.4}.plans b{font:700 26px/1.1 var(--head);letter-spacing:-.02em;color:var(--strong)}.plans b small{font:500 15px 'Instrument Sans',system-ui,sans-serif;letter-spacing:0;color:var(--ink)}
+.plans .btn{grid-column:2;grid-row:1/span 3;min-height:46px;padding:8px 20px;font-size:16px;background:var(--strong);color:#fff}.plans .btn:hover{background:var(--dark)}
+@media(min-width:900px){.soc .top2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:759px){.posts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(68vw,300px);overflow-x:auto;scroll-snap-type:x proximity;gap:12px;margin-inline:calc(-1*clamp(18px,4vw,48px));padding-inline:clamp(18px,4vw,48px);scroll-padding-inline:clamp(18px,4vw,48px)}.posts li{scroll-snap-align:start}}
+</style>
+<section class="soc" id="social" aria-labelledby="soc-h"><div class="wrap">
+<div class="top2"><h2 id="soc-h">Social posts people stop for</h2>
+<p>I make the pictures, write the words and post them to your Facebook and Instagram. You approve the month before anything goes out.</p></div>
+<ul class="posts" tabindex="0" aria-label="Sample posts">
+<li><img src="images/post-before-and-after.jpg" width="480" height="600" loading="lazy" alt="Sample post. Before and after: Monday, indoor swimming pool. Tuesday, kitchen again."></li>
+<li><img src="images/post-duct-tape-joke.jpg" width="480" height="600" loading="lazy" alt="Sample post. Duct tape is not a plumber."></li>
+<li><img src="images/post-valentines-poem.jpg" width="480" height="600" loading="lazy" alt="Sample post. Roses are red. Your pipes are copper. If yours spring a leak, call the drip-stopper."></li>
+<li><img src="images/post-five-little-jobs.jpg" width="480" height="600" loading="lazy" alt="Sample post. Five little jobs. One call-out."></li>
+</ul>
+<p class="note">Sample posts for Otter &amp; Elbow, the plumber I made up.</p>
+<ul class="plans" id="plans"></ul>
+<p class="note">Paid adverts, video and photo shoots are separate. Stop with 30 days' notice.</p>
 </div></section>
 
 <style>
@@ -423,6 +518,9 @@ section{padding-block:clamp(64px,9vw,128px)}
 <section class="faq" id="questions"><div class="wrap">
 <h2>Before you call</h2>
 <dl>
+<div><dt>How long does it take?</dt><dd>You'll see a first draft in under 2 weeks, counted from when I have your deposit, words and photos. After that, it depends how quickly you send me your changes.</dd></div>
+<div><dt>When do I pay?</dt><dd>50% to start and 50% before it goes live. You get a fixed price first.</dd></div>
+<div><dt>What if I want changes?</dt><dd>Two rounds of changes are included. If you need more after that, I'll give you a price first.</dd></div>
 <div><dt>Do I have to pay every month?</dt><dd>Only if you want me to host it or run your social media posts. Hosting is R249 a month and covers hosting, the security certificate, backups, up to 3 email addresses and one small change a month. Otherwise I hand everything over and you run it yourself.</dd></div>
 <div><dt>Can you do my social media too?</dt><dd>Yes, from R950 a month for one post a week on Facebook and Instagram. I make the pictures and write the words, and you approve the month before it goes out. Pick a plan in the price builder to see your total.</dd></div>
 <div><dt>Who owns the domain?</dt><dd>You do. It's registered in your name, whether I host the site or not. The yearly fee is separate, and you'll see it before you say yes.</dd></div>
@@ -436,9 +534,11 @@ section{padding-block:clamp(64px,9vw,128px)}
 .contact{background:var(--accent);--mark:var(--ink);padding-bottom:36px;overflow:clip;position:relative}
 .contact .wrap{display:grid;gap:26px;position:relative}
 .contact .giant{position:absolute;right:-60px;top:-50px;width:clamp(240px,36vw,520px);color:color-mix(in srgb,var(--accent) 88%,#000)}
-.contact h2{font-size:clamp(46px,9vw,124px);line-height:.95;max-width:8.5em}.contact .say{font-size:21px;max-width:30em}.contact .wab:not(.float){min-height:64px;padding:12px 32px;font-size:21px}
+.contact h2{font-size:clamp(46px,9vw,124px);line-height:.95;max-width:8.5em}.contact .say{font-size:21px;max-width:30em}.contact .wab{min-height:64px;padding:12px 32px;font-size:21px}
 .wab,.btn.wab{background:#0B7A3E;color:#fff;gap:10px}.btn.wab:hover{background:#096433}
-.float{position:fixed;right:16px;bottom:16px;z-index:15;box-shadow:0 10px 28px #0006;border-radius:28px;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.float{position:fixed;right:16px;bottom:16px;z-index:15;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+.float .btn{border-radius:28px;box-shadow:0 10px 28px #0006}.float .tel{display:none}
+@media(max-width:759px){.float{left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px;background:var(--dark)}.float .btn{border-radius:12px;box-shadow:none;min-height:48px;padding:6px 12px}.float .btn:hover{transform:none}.float .tel{display:flex;gap:10px;background:#fff;color:var(--ink)}}
 .float.away{opacity:0;transform:translateY(20px);visibility:hidden}
 .contact .mail{font:600 clamp(19px,2.4vw,30px)/1.3 var(--head);overflow-wrap:anywhere}
 .contact footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:clamp(40px,6vw,88px)}
@@ -448,13 +548,14 @@ section{padding-block:clamp(64px,9vw,128px)}
 <svg class="giant" id="giant" viewBox="129 0 46 70" aria-hidden="true"><path d="M129 0L152 34L175 0V36L152 70L129 36Z" fill="currentColor"/></svg>
 <div class="wrap">
 <h2>Message Jon, get online.</h2>
-<p class="say">Send me your business name and what you need. I'll reply with a price.</p>
+<p class="say">Call, WhatsApp or email me. Tell me your business name and what you need, and I'll come back with a price.</p>
 <div><a class="btn wab" data-wa target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp Jon</a></div>
+<div><a class="mail" href="tel:+27730387838">073 038 7838</a></div>
 <div><a class="mail" href="mailto:hello@digitalizeme.co.za">hello@digitalizeme.co.za</a></div>
-<footer><svg role="img" aria-label="digitalizeMe"><use href="#logo"></use></svg><span>Websites built in Johannesburg</span><a href="privacy.html">Privacy</a></footer>
+<footer><svg role="img" aria-label="digitalizeMe"><use href="#logo"></use></svg><span class="for">Websites for <a href="plumbers/">plumbers</a>, <a href="salons/">salons</a> and <a href="guesthouses/">guesthouses</a> in Johannesburg</span><a href="privacy.html">Privacy</a></footer>
 </div></section>
 
-<a class="btn wab float" id="wafloat" data-wa target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp</a>
+<div class="float" id="wafloat"><a class="btn tel" href="tel:+27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>Call Jon</a><a class="btn wab" data-wa target="_blank" rel="noopener" href="https://wa.me/27730387838"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10.5h8M8 14h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>WhatsApp</a></div>
 
 <script>
 {
@@ -622,7 +723,7 @@ const EXTRAS = [
   ['shop','Online shop','Up to 20 products, with card payments',4500],
   ['logo','Logo design','If you don\'t have one yet',1500],
   ['words','I write the words','You talk, I turn it into text',1200],
-  ['wa','WhatsApp button','Opens a chat with you',250],
+  ['wa','WhatsApp button','Opens a chat with you',0], // 0 means included in the price
   ['google','Google listing','So you show up on the map',600],
   ['anim','Animations','Moving graphics and scroll effects, like this site',1500]
 ];
@@ -634,14 +735,18 @@ const SOCIAL = [ // price is per month
 const COLOURS = ['#0B62E0','#3B2117','#0B3C49','#B3124E','#5A3FA0','#1E6B3C','#F2A541','#0C1418'];
 /* ------------------------------------------------------------------ */
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const fee = n => n ? rand(n) : 'Included';
 const rand = n => 'R' + String(n).replace(/\B(?=(\d{3})+$)/g, n > 9999 ? ' ' : '');
 const files = {logo:null, main:null, gal:[]};
 $('hprice').textContent = `+ ${rand(PRICES.hosting)} a month`;
 let asks = [], base = 'Café', view = 'Home', colour = '#3B2117';
 $('sw').innerHTML = COLOURS.map(c => `<label style="--s:${c}"><input type="radio" name="col" value="${c}" aria-label="Colour ${c}"><i></i></label>`).join('') + `<input type="color" id="b-col" aria-label="Choose your own colour">`;
 $('pgs').innerHTML = PAGES.map((p,i) => `<label><input type="checkbox" id="p-${p}" ${i<5?'checked':''} ${i?'':'disabled'}><span>${p}</span></label>`).join('');
-$('exs').innerHTML = EXTRAS.map(([k,n,d,p]) => `<label><input type="checkbox" id="x-${k}"><span><i></i><b>${n}</b><em>+ ${rand(p)}</em><small>${d}</small></span></label>`).join('');
+$('exs').innerHTML = EXTRAS.map(([k,n,d,p]) => `<label><input type="checkbox" id="x-${k}"${p?'':' checked'}><span><i></i><b>${n}</b><em>${p?'+ ':''}${fee(p)}</em><small>${d}</small></span></label>`).join('');
 $('socials').innerHTML = `<label><input type="radio" name="social" id="s-none" checked><span><i class="ro"></i><b>No posts for now</b></span></label>` + SOCIAL.map(([k,n,d,p]) => `<label><input type="radio" name="social" id="s-${k}"><span><i class="ro"></i><b>${n}</b><em>+ ${rand(p)} a month</em><small>${d}</small></span></label>`).join('');
+
+$('plans').innerHTML = SOCIAL.map(([k,n,d,p]) => `<li><h3>${n}</h3><p>${d}</p><b>${rand(p)} <small>a month</small></b><button type="button" class="btn" data-plan="${k}" aria-label="Add the ${n} plan">Add</button></li>`).join('');
+$('plans').addEventListener('click', e => { const b = e.target.closest('[data-plan]'); if (!b) return; $('s-'+b.dataset.plan).checked = true; show(); save(); $('socials').scrollIntoView({block:'center'}); $('s-'+b.dataset.plan).focus({preventScroll:true}); });
 
 const onColour = hex => { // black or white text, whichever reads better
   const [r,g,b] = [1,3,5].map(i => parseInt(hex.substr(i,2),16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
@@ -685,7 +790,7 @@ function show() {
   $('scr').innerHTML = `<div class="ph-nav">${files.logo?`<img src="${files.logo}" alt="Your logo">`:`<b>${esc(s.name)}</b>`}<div>${tabs.map(p => `<button type="button" data-p="${p}"${p===view?' aria-current="page"':''}>${p}</button>`).join('')}</div></div>${VIEWS[view](s)}`;
   pv.querySelector('.wa')?.remove();
   if (s.has('wa')) pv.append(Object.assign(document.createElement('span'), {className:'wa', textContent:'WhatsApp us'}));
-  $('lines').innerHTML = s.lines.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('') + asks.map(a => `<li class="q"><span>${esc(a)}</span><span>To be quoted</span></li>`).join('');
+  $('lines').innerHTML = s.lines.map(([n,p]) => `<li><span>${n}</span><span>${fee(p)}</span></li>`).join('') + asks.map(a => `<li class="q"><span>${esc(a)}</span><span>To be quoted</span></li>`).join('');
   $('mlines').innerHTML = s.monthly.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('');
   $('per').hidden = $('mlines').hidden = !s.monthly.length; $('perv').textContent = '+ ' + rand(s.perMonth); $('per2').textContent = s.monthly.length ? `+ ${rand(s.perMonth)} a month` : '';
   $('totlab').textContent = asks.length ? 'Estimated once-off price, before custom requests' : 'Estimated once-off price';
@@ -766,12 +871,12 @@ $('sendwa').addEventListener('click', () => { // the link is filled in just befo
 });
 const lock = new IntersectionObserver(([e]) => $('yours').classList.toggle('shut', !e.isIntersecting && playing), {rootMargin:'0px 0px -35% 0px'}); // padlock springs open as you reach it
 lock.observe($('yours'));
-const covers = new Set(), hideFloat = new IntersectionObserver(es => { es.forEach(e => covers[e.isIntersecting ? 'add' : 'delete'](e.target.id)); $('wafloat').classList.toggle('away', covers.has('contact') || covers.has('build')); }, {rootMargin:'-35% 0px -10% 0px'});
-hideFloat.observe($('build')); hideFloat.observe($('contact'));
+const covers = new Set(), hideFloat = new IntersectionObserver(es => { es.forEach(e => covers[e.isIntersecting ? 'add' : 'delete'](e.target.id)); $('wafloat').classList.toggle('away', [...covers].some(id => id !== 'hero' || innerWidth >= 760)); }); // on a wide screen it also stays off the top, where it covered the pause button
+['hero','ask','build','contact'].forEach(i => hideFloat.observe($(i)));
 const addPending = () => { if ($('b-ask').value.trim()) addAsk(); }; // typed but not added yet
 function brief() {
   const s = read(), v = id => $(id).value.trim(), pics = [files.logo&&'logo', files.main&&'main photo', files.gal.length&&`${files.gal.length} gallery photo(s)`].filter(Boolean);
-  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Type: ${base}`,`Phone to show on the site: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Once-off estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,`Social media posts: ${s.social?`${s.social[1]}, ${s.social[2]}, ${rand(s.social[3])} a month`:'none'}`,...(s.monthly.length?[`Monthly estimate: ${rand(s.perMonth)} a month`]:[]),``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
+  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Type: ${base}`,`Phone to show on the site: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${fee(p)}`),`Once-off estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,`Social media posts: ${s.social?`${s.social[1]}, ${s.social[2]}, ${rand(s.social[3])} a month`:'none'}`,...(s.monthly.length?[`Monthly estimate: ${rand(s.perMonth)} a month`]:[]),``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
 }
 const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos too.' : '';
 
@@ -790,6 +895,14 @@ async function shrink(url, name, png) { // smaller copies, so they fit in an ema
   return [blob, name + (png ? '.png' : '.jpg')];
 }
 const say = (t, mail) => { $('esay').textContent = t; if (mail) { const a = document.createElement('a'); a.href = `mailto:hello@digitalizeme.co.za?subject=${encodeURIComponent('Website for '+($('b-name').value.trim()||'my business'))}&body=${encodeURIComponent(brief())}`; a.id = 'e-alt'; a.textContent = 'Email it yourself'; $('esay').append(' ', a, ', or use WhatsApp below.' + picsNote()); } };
+async function deliver(f) { // posts to send.php and returns what happened
+  const stopAt = new AbortController(), t = setTimeout(() => stopAt.abort(), 60000);
+  try {
+    const res = await fetch('send.php', {method:'POST', body:f, signal:stopAt.signal}), d = await res.json().catch(() => ({}));
+    return {ok:res.ok && d.ok, status:res.status, message:d.message || 'It didn\'t send.'};
+  } finally { clearTimeout(t); }
+}
+const phoneOk = t => /^\+?[0-9 ()\-]{7,}$/.test(t);
 let sending = false;
 $('enq').addEventListener('submit', async e => {
   e.preventDefault(); if (sending) return;
@@ -798,19 +911,36 @@ $('enq').addEventListener('submit', async e => {
   if (!v('e-name')) return stop('e-name', 'Please add your name.');
   if (!v('e-mail') && !v('e-tel')) return stop('e-mail', 'Please add an email address or phone number, so Jon can answer you.');
   if (v('e-mail') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('e-mail'))) return stop('e-mail', 'Please check your email address.');
-  if (v('e-tel') && !/^\+?[0-9 ()\-]{7,}$/.test(v('e-tel'))) return stop('e-tel', 'Please check your phone number.');
+  if (v('e-tel') && !phoneOk(v('e-tel'))) return stop('e-tel', 'Please check your phone number.');
   sending = true; $('send').disabled = true; $('send').textContent = 'Sending...'; say(''); addPending();
   try {
     const f = new FormData(), pics = [files.logo && [files.logo,'logo',true], files.main && [files.main,'main-photo'], ...files.gal.map((u,i) => [u,`gallery-${i+1}`])].filter(Boolean);
     for (const [k,val] of [['name',v('e-name')],['email',v('e-mail')],['phone',v('e-tel')],['business',v('b-name')],['company_fax',v('e-fax')],['photos',pics.length],['brief',brief().split('\n').slice(2).filter(l => !l.startsWith("I'll attach")).join('\n').trim()]]) f.append(k, val);
     for (const r of await Promise.allSettled(pics.map(x => shrink(...x)))) if (r.status === 'fulfilled') f.append('pics[]', ...r.value);
-    const stopAt = new AbortController(), t = setTimeout(() => stopAt.abort(), 60000);
-    const res = await fetch('send.php', {method:'POST', body:f, signal:stopAt.signal}); clearTimeout(t);
-    const d = await res.json().catch(() => ({}));
-    if (res.ok && d.ok) { say(`Sent. Thanks, ${v('e-name')}. Jon will be in touch.`); $('enq').reset(); }
-    else say(d.message || 'It didn\'t send.', res.status !== 422);
+    const d = await deliver(f);
+    if (d.ok) { say(`Sent. Thanks, ${v('e-name')}. Jon will be in touch.`); $('enq').reset(); }
+    else say(d.message, d.status !== 422);
   } catch { say('It didn\'t send. Check your connection and try again.', true); }
   sending = false; $('send').disabled = false; $('send').textContent = 'Send to Jon';
+});
+/* Just ask Jon: the short form near the top */
+let asking = false;
+$('ask').addEventListener('submit', async e => {
+  e.preventDefault(); if (asking) return;
+  const v = id => $(id).value.trim(), tell = t => $('q-say').textContent = t, stop = (id, t) => { tell(t); $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); };
+  const instead = t => { const a = Object.assign(document.createElement('a'), {href:waLink(`Hi Jon, I'm ${v('q-name')}. I'd like to chat about a website${v('q-biz')?` for ${v('q-biz')}`:''}.`), target:'_blank', rel:'noopener', textContent:'WhatsApp Jon instead'}); tell(t+' '); $('q-say').append(a, '.'); };
+  ['q-name','q-tel'].forEach(i => $(i).removeAttribute('aria-invalid'));
+  if (!v('q-name')) return stop('q-name', 'Please add your name.');
+  if (!phoneOk(v('q-tel'))) return stop('q-tel', v('q-tel') ? 'Please check your phone number.' : 'Please add your number, so Jon can reach you.');
+  asking = true; $('q-send').disabled = true; $('q-send').textContent = 'Sending...'; tell('');
+  try {
+    const f = new FormData();
+    for (const [k,val] of [['name',v('q-name')],['phone',v('q-tel')],['business',v('q-biz')],['company_fax',v('q-fax')],['brief',`Sent from the short "Just ask Jon" form.\nBusiness: ${v('q-biz')||'(not filled in)'}\n\nThey'd like you to contact them.`]]) f.append(k, val);
+    const d = await deliver(f);
+    if (d.ok) { tell(`Got it. Thanks, ${v('q-name')}. Jon will be in touch.`); $('ask').reset(); }
+    else if (d.status === 422) tell(d.message); else instead(d.message);
+  } catch { instead('It didn\'t send.'); }
+  asking = false; $('q-send').disabled = false; $('q-send').textContent = 'Ask Jon to contact me';
 });
 $('copy').addEventListener('click', async () => {
   addPending();
@@ -823,6 +953,8 @@ function carry() { // bring the name and trade from the top of the page
   view = 'Home'; hints(); show(); save();
 }
 load(); hints(); show();
+const from = keys.find(k => k.toLowerCase() === new URLSearchParams(location.search).get('trade')); // links from the plumbers, salons and guesthouses pages
+if (from) { $('t'+keys.indexOf(from)).checked = true; touched = true; carry(); }
 
 function setMotion(on) {
   playing = on; document.documentElement.classList.toggle('still', !on);
