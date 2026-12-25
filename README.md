@@ -7,7 +7,7 @@
 
 # digitalizeMe website
 
-The website for digitalizeMe, which builds websites for Joburg businesses from R5000 for up to 5 pages.
+The website for digitalizeMe, which builds websites for small to medium businesses in South Africa from R5000 for up to 5 pages.
 
 It's plain HTML, CSS and JavaScript, with no build step and nothing to install. The main site is one page, `index.html`.
 
