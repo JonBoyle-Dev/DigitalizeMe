@@ -68,11 +68,15 @@ In `index.html`:
 
 ## How enquiries arrive
 
-**WhatsApp it** opens a chat with the visitor's choices filled in. **Email this to Jon** opens the visitor's own email app with their choices filled in. There is no server or database.
+- **Send to Jon** emails hello@digitalizeme.co.za with the visitor's name, contact details and choices. Their logo and photos are attached, up to 8 pictures. `send.php` does this, and Reply goes to the visitor if they gave an email address.
+- **WhatsApp it instead** opens a chat with the choices filled in. The visitor adds their pictures and presses send.
+- If sending fails, visitors are offered email or WhatsApp.
 
-- Email links can't carry attachments, so visitors are reminded to attach their logo and photos.
-- Text and choices are remembered in the visitor's own browser. Pictures are not kept.
-- The price shown is an estimate. Hosting is optional and shown as a separate monthly amount. The domain's yearly fee and custom requests are quoted separately.
+`send.php` blocks simple spam robots and allows 5 enquiries an hour from one connection. It keeps a small count file in `digitalizeme-data`, outside the public folder. It doesn't keep a copy of the enquiry.
+
+Text and choices are remembered in the visitor's own browser. Pictures and contact details are not kept.
+
+The price shown is an estimate. Hosting is optional and shown as a separate monthly amount. The domain's yearly fee and custom requests are quoted separately.
 
 The only outside request the page makes is to Google Fonts.
 
