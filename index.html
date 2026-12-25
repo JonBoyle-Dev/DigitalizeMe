@@ -218,7 +218,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .ex input:checked+span{box-shadow:inset 0 0 0 2.5px var(--strong)}
 .ex input:checked+span i{background:var(--strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/cover;box-shadow:none}
 .ex .ro{border-radius:50%}.ex input:checked+span .ro{background:radial-gradient(circle,#fff 0 4px,var(--strong) 4.6px)}
-.per{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;font-weight:600}.per[hidden]{display:none}.per b{font:700 26px/1 var(--head);letter-spacing:-.02em;color:var(--accent)}
+.per{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap;font-weight:600}.per[hidden],.sum ul[hidden]{display:none}.sum #mlines{border-top:1px solid #ffffff40;padding-top:14px}.per b{font:700 26px/1 var(--head);letter-spacing:-.02em;color:var(--accent)}
 .ask{display:flex;gap:10px;margin-top:-8px}.ask input{flex:1}.ask .btn{flex:none;min-height:50px;padding:8px 22px;background:var(--strong);color:#fff}.ask .btn:hover{background:var(--dark)}
 .asks{list-style:none;margin:0;padding:0;display:grid;gap:9px}.asks:empty{display:none}
 .asks li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 7px 7px 16px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px #C3C8E2;font-weight:500;line-height:1.35}
@@ -312,9 +312,14 @@ section{padding-block:clamp(64px,9vw,128px)}
 <fieldset><legend>Once it's built</legend>
 <div class="ex" id="hosts">
 <label><input type="radio" name="host" id="h-care" value="care"><span><i class="ro"></i><b>Host it for me</b><em id="hprice"></em><small>Hosting, security certificate, backups, up to 3 email addresses and one small change a month</small></span></label>
-<label><input type="radio" name="host" id="h-hand" value="hand"><span><i class="ro"></i><b>Hand it over</b><em>No monthly fee</em><small>You get the files and logins, and arrange your own hosting</small></span></label>
+<label><input type="radio" name="host" id="h-hand" value="hand"><span><i class="ro"></i><b>Hand it over</b><em>No hosting fee</em><small>You get the files and logins, and arrange your own hosting</small></span></label>
 </div>
 <p class="hint">Your site and domain are yours either way. Leave whenever you like.</p>
+</fieldset>
+<fieldset><legend>Social media posts</legend>
+<p class="hint" style="margin-top:-10px">Optional. I make the pictures, write the words and post them to your Facebook and Instagram. You see the whole month before anything goes out.</p>
+<div class="ex" id="socials"></div>
+<p class="hint">Includes one round of changes a month. Paid adverts, video, photo shoots and answering messages are separate. Stop with 30 days' notice.</p>
 </fieldset>
 <fieldset><legend>Something else?</legend>
 <label class="f" for="b-ask" style="margin-top:-8px"><span>Custom requests <small>Each one is priced individually</small></span></label>
@@ -331,7 +336,8 @@ section{padding-block:clamp(64px,9vw,128px)}
 <div class="sum">
 <ul id="lines"></ul>
 <div class="tot"><span id="totlab">Estimated once-off price</span><b id="total" aria-live="polite"></b></div>
-<div class="per" id="per" hidden><span>Hosting and care, every month</span><b id="perv"></b></div>
+<ul id="mlines" hidden></ul>
+<div class="per" id="per" hidden><span>Estimated monthly price</span><b id="perv" aria-live="polite"></b></div>
 <form class="enq" id="enq" novalidate>
 <h3>Send it to Jon</h3>
 <label for="e-name">Your name<input type="text" id="e-name" maxlength="80" autocomplete="name"></label>
@@ -417,7 +423,8 @@ section{padding-block:clamp(64px,9vw,128px)}
 <section class="faq" id="questions"><div class="wrap">
 <h2>Before you call</h2>
 <dl>
-<div><dt>Do I have to pay every month?</dt><dd>Only if you want me to host it. That's R249 a month and covers hosting, the security certificate, backups, up to 3 email addresses and one small change a month. Otherwise I hand everything over and you run it yourself.</dd></div>
+<div><dt>Do I have to pay every month?</dt><dd>Only if you want me to host it or run your social media posts. Hosting is R249 a month and covers hosting, the security certificate, backups, up to 3 email addresses and one small change a month. Otherwise I hand everything over and you run it yourself.</dd></div>
+<div><dt>Can you do my social media too?</dt><dd>Yes, from R950 a month for one post a week on Facebook and Instagram. I make the pictures and write the words, and you approve the month before it goes out. Pick a plan in the price builder to see your total.</dd></div>
 <div><dt>Who owns the domain?</dt><dd>You do. It's registered in your name, whether I host the site or not. The yearly fee is separate, and you'll see it before you say yes.</dd></div>
 <div><dt>What do you need from me?</dt><dd>Your logo if you have one, a few good photos and the basics about your business. If writing isn't your thing, we'll work out the words together.</dd></div>
 <div><dt>Will it work on a phone?</dt><dd>Yes. Open this site on yours to see how it adapts. Your site will do the same.</dd></div>
@@ -619,6 +626,11 @@ const EXTRAS = [
   ['google','Google listing','So you show up on the map',600],
   ['anim','Animations','Moving graphics and scroll effects, like this site',1500]
 ];
+const SOCIAL = [ // price is per month
+  ['week','Weekly','1 post a week, 4 a month',950],
+  ['reg','Regular','2 posts a week, 8 a month',1800],
+  ['busy','Busy','3 posts a week, 12 a month',2500]
+];
 const COLOURS = ['#0B62E0','#3B2117','#0B3C49','#B3124E','#5A3FA0','#1E6B3C','#F2A541','#0C1418'];
 /* ------------------------------------------------------------------ */
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
@@ -629,6 +641,7 @@ let asks = [], base = 'Café', view = 'Home', colour = '#3B2117';
 $('sw').innerHTML = COLOURS.map(c => `<label style="--s:${c}"><input type="radio" name="col" value="${c}" aria-label="Colour ${c}"><i></i></label>`).join('') + `<input type="color" id="b-col" aria-label="Choose your own colour">`;
 $('pgs').innerHTML = PAGES.map((p,i) => `<label><input type="checkbox" id="p-${p}" ${i<5?'checked':''} ${i?'':'disabled'}><span>${p}</span></label>`).join('');
 $('exs').innerHTML = EXTRAS.map(([k,n,d,p]) => `<label><input type="checkbox" id="x-${k}"><span><i></i><b>${n}</b><em>+ ${rand(p)}</em><small>${d}</small></span></label>`).join('');
+$('socials').innerHTML = `<label><input type="radio" name="social" id="s-none" checked><span><i class="ro"></i><b>No posts for now</b></span></label>` + SOCIAL.map(([k,n,d,p]) => `<label><input type="radio" name="social" id="s-${k}"><span><i class="ro"></i><b>${n}</b><em>+ ${rand(p)} a month</em><small>${d}</small></span></label>`).join('');
 
 const onColour = hex => { // black or white text, whichever reads better
   const [r,g,b] = [1,3,5].map(i => parseInt(hex.substr(i,2),16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
@@ -642,7 +655,10 @@ function read() {
   const lines = [[`Website, ${Math.min(pages.length,PRICES.pagesIncluded)} page${pages.length>1?'s':''}`, PRICES.base]];
   if (over) lines.push([`${over} extra page${over>1?'s':''}`, over*PRICES.extraPage]);
   extras.forEach(e => lines.push([e[1], e[3]]));
-  return { name:v('b-name')||t.ph, head:v('b-head')||t.head, text:v('b-text')||'Tell people who you are, where you are and why they should choose you.', list:list.length?list:t.list, tel:v('b-tel')||'Your number', cta:list.length?'Get in touch':t.cta, pages, extras, host:document.querySelector('[name=host]:checked')?.value||'', has:k => $('x-'+k).checked, lines, total:lines.reduce((a,l) => a+l[1], 0) };
+  const host = document.querySelector('[name=host]:checked')?.value||'', social = SOCIAL.find(([k]) => $('s-'+k).checked), monthly = []; // monthly amounts stay out of the once-off total
+  if (host === 'care') monthly.push(['Hosting and care', PRICES.hosting]);
+  if (social) monthly.push([`Social media, ${social[1]}`, social[3]]);
+  return { name:v('b-name')||t.ph, head:v('b-head')||t.head, text:v('b-text')||'Tell people who you are, where you are and why they should choose you.', list:list.length?list:t.list, tel:v('b-tel')||'Your number', cta:list.length?'Get in touch':t.cta, pages, extras, host, social, monthly, perMonth:monthly.reduce((a,l) => a+l[1], 0), has:k => $('x-'+k).checked, lines, total:lines.reduce((a,l) => a+l[1], 0) };
 }
 const bg = u => u ? ` style="background-image:url('${u}')"` : '';
 const rows = a => `<div class="rows">${a.map(([x,y]) => `<div><span>${esc(x)}</span><b>${esc(y)}</b></div>`).join('')}</div>`;
@@ -670,7 +686,8 @@ function show() {
   pv.querySelector('.wa')?.remove();
   if (s.has('wa')) pv.append(Object.assign(document.createElement('span'), {className:'wa', textContent:'WhatsApp us'}));
   $('lines').innerHTML = s.lines.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('') + asks.map(a => `<li class="q"><span>${esc(a)}</span><span>To be quoted</span></li>`).join('');
-  const care = s.host === 'care'; $('per').hidden = !care; $('perv').textContent = '+ ' + rand(PRICES.hosting); $('per2').textContent = care ? `+ ${rand(PRICES.hosting)} a month` : '';
+  $('mlines').innerHTML = s.monthly.map(([n,p]) => `<li><span>${n}</span><span>${rand(p)}</span></li>`).join('');
+  $('per').hidden = $('mlines').hidden = !s.monthly.length; $('perv').textContent = '+ ' + rand(s.perMonth); $('per2').textContent = s.monthly.length ? `+ ${rand(s.perMonth)} a month` : '';
   $('totlab').textContent = asks.length ? 'Estimated once-off price, before custom requests' : 'Estimated once-off price';
   pv.classList.toggle('mv', s.has('anim') && playing);
   $('total').textContent = $('total2').textContent = rand(s.total);
@@ -695,10 +712,10 @@ $('asks').addEventListener('click', e => { const b = e.target.closest('[data-i]'
 
 /* Remember words and choices on this device only. Pictures are not kept. */
 const TEXT = ['b-name','b-head','b-text','b-list','b-tel'], TICKS = [...PAGES.map(p => 'p-'+p), ...EXTRAS.map(e => 'x-'+e[0])];
-function save() { try { localStorage.setItem('digitalizeme-build', JSON.stringify({base, colour, asks, host:document.querySelector('[name=host]:checked')?.id||'', t:TEXT.map(i => $(i).value), k:TICKS.filter(i => $(i).checked)})); } catch {} }
+function save() { try { localStorage.setItem('digitalizeme-build', JSON.stringify({base, colour, asks, host:document.querySelector('[name=host]:checked')?.id||'', social:document.querySelector('[name=social]:checked')?.id||'', t:TEXT.map(i => $(i).value), k:TICKS.filter(i => $(i).checked)})); } catch {} }
 function load() { try { const d = JSON.parse(localStorage.getItem('digitalizeme-build')); if (!d) return;
   if (trades[d.base]) base = d.base; if (/^#[0-9a-f]{6}$/i.test(d.colour)) colour = d.colour;
-  TEXT.forEach((i,n) => $(i).value = d.t[n]||''); TICKS.forEach(i => $(i).checked = i === 'p-Home' || d.k.includes(i)); if (d.host === 'h-care' || d.host === 'h-hand') $(d.host).checked = true; if (Array.isArray(d.asks)) asks = d.asks.filter(a => typeof a === 'string').slice(0,MAXASK); listAsks(); } catch {} }
+  TEXT.forEach((i,n) => $(i).value = d.t[n]||''); TICKS.forEach(i => $(i).checked = i === 'p-Home' || d.k.includes(i)); if (d.host === 'h-care' || d.host === 'h-hand') $(d.host).checked = true; if (SOCIAL.some(([k]) => 's-'+k === d.social)) $(d.social).checked = true; if (Array.isArray(d.asks)) asks = d.asks.filter(a => typeof a === 'string').slice(0,MAXASK); listAsks(); } catch {} }
 
 function picture(file) { // resolves to a local link once the browser proves it can draw the picture
   return new Promise((ok,no) => {
@@ -754,7 +771,7 @@ hideFloat.observe($('build')); hideFloat.observe($('contact'));
 const addPending = () => { if ($('b-ask').value.trim()) addAsk(); }; // typed but not added yet
 function brief() {
   const s = read(), v = id => $(id).value.trim(), pics = [files.logo&&'logo', files.main&&'main photo', files.gal.length&&`${files.gal.length} gallery photo(s)`].filter(Boolean);
-  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Type: ${base}`,`Phone to show on the site: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
+  return [`Hi Jon,`,``,`Please quote me for this website.`,``,`Business: ${v('b-name')||'(not filled in)'}`,`Type: ${base}`,`Phone to show on the site: ${v('b-tel')||'(not filled in)'}`,`Headline: ${v('b-head')||'(not filled in)'}`,`About: ${v('b-text')||'(not filled in)'}`,`What we offer: ${v('b-list').split('\n').filter(Boolean).join(', ')||'(not filled in)'}`,`Main colour: ${colour}`,``,`Pages: ${s.pages.join(', ')}`,`Extras: ${s.extras.map(e => e[1]).join(', ')||'none'}`,...(asks.length?[``,`Custom requests, please quote each one:`,...asks.map(a => `- ${a}`)]:[]),``,...s.lines.map(([n,p]) => `${n}: ${rand(p)}`),`Once-off estimate: ${rand(s.total)}${asks.length?', plus the custom requests':''}`,`After it's built: ${s.host==='care'?`host it for me, ${rand(PRICES.hosting)} a month`:s.host==='hand'?'hand it over to me':'not decided yet'}`,`Social media posts: ${s.social?`${s.social[1]}, ${s.social[2]}, ${rand(s.social[3])} a month`:'none'}`,...(s.monthly.length?[`Monthly estimate: ${rand(s.perMonth)} a month`]:[]),``,pics.length?`I'll attach my ${pics.join(', ')}.`:''].join('\n');
 }
 const picsNote = () => files.logo || files.main || files.gal.length ? ' Remember to attach your logo and photos too.' : '';
 

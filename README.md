@@ -59,6 +59,7 @@ In `index.html`:
 | Starting price, pages included, price per extra page | `PRICES` in the script, then search for `R5000` to update the wording |
 | Monthly hosting price | `PRICES.hosting` in the script, then search for `R249` in the questions section |
 | Extras and their prices | `EXTRAS` in the script |
+| Social media plans and their monthly prices | `SOCIAL` in the script, then search for `R950` in the questions section |
 | Pages visitors can choose | `PAGES` in the script. A new page also needs an entry in `VIEWS` |
 | Maximum number of custom requests | `MAXASK` in the script |
 | Sample businesses | `trades` in the script |
@@ -76,7 +77,7 @@ In `index.html`:
 
 Text and choices are remembered in the visitor's own browser. Pictures and contact details are not kept.
 
-The price shown is an estimate. Hosting is optional and shown as a separate monthly amount. The domain's yearly fee and custom requests are quoted separately.
+The price shown is an estimate. Hosting and social media posts are optional and shown as a separate monthly amount. The domain's yearly fee and custom requests are quoted separately.
 
 The only outside request the page makes is to Google Fonts.
 
