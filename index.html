@@ -96,7 +96,7 @@ section{padding-block:clamp(64px,9vw,128px)}
 .under button:hover{background:#ffffff40}
 @media(min-width:960px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}}
 @media(max-width:959px){.win{--ry:-9deg;--rx:5deg;--rz:1deg}}
-@media(max-width:520px){.top .hw{display:none}.sn span{display:none}.top nav{width:100%;justify-content:space-between;gap:0 8px;font-size:15px}.site{padding:16px}.cards li{padding:11px 10px;font-size:13px}.scene{perspective:1100px}}
+@media(max-width:520px){.sn span{display:none}.top nav{width:100%;justify-content:space-between;gap:0 8px;font-size:15px}.site{padding:16px}.cards li{padding:11px 10px;font-size:13px}.scene{perspective:1100px}}
 
 @keyframes sway{50%{transform:skewX(-5deg) translateX(9px)}}
 @keyframes flow{to{stroke-dashoffset:-72}}
@@ -108,12 +108,13 @@ section{padding-block:clamp(64px,9vw,128px)}
 .turn{animation:turn 5s ease-in-out infinite alternate;transform-origin:120px 120px}
 .fall{animation:fall 7s linear infinite}
 .lamp{animation:lamp 5s ease-in-out infinite alternate}
+@media(max-width:740px){.top .hw{display:none}}@media(max-width:379px){.top nav a[href="#contact"]{display:none}} /* the bar at the bottom covers it on small phones */
 </style>
 <div class="hero" id="hero">
 <canvas id="field" aria-hidden="true"></canvas>
 <header class="wrap top">
 <a href="#main" aria-label="digitalizeMe home"><svg aria-hidden="true"><use href="#logo"></use></svg></a>
-<nav aria-label="Main"><a href="#price">Price</a><a href="#build">Build yours</a><a href="#work" class="hw">My work</a><a href="#how" class="hw">How it works</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main"><a href="#price">Price</a><a href="#build">Build yours</a><a href="#work" class="hw">My work</a><a href="#how" class="hw">How it works</a><a href="startups/">Start-ups</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
 </header>
 <main id="main" class="wrap grid">
 <div>
