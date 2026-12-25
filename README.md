@@ -53,7 +53,7 @@ The main page is all in `index.html`. The other files are:
 | `images/jon.jpg` | Jon's photo, square. Replace it with a file of the same name to change it |
 | `images/work-*.jpg` | Pictures of the two real sites |
 | `images/post-*.jpg` | Sample social posts |
-| `plumbers`, `salons`, `guesthouses` | A page for each trade, styled by `trades.css`. They show prices too, so check them when a price changes |
+| `plumbers`, `salons`, `guesthouses` | A page for each trade, styled by `trades.css`. If you edit that file, raise the number in `trades.css?v=2` on each page so browsers fetch the new one. They show prices too, so check them when a price changes |
 | `startups` | Chrome extensions and first versions (MVPs) for start-ups. Also styled by `trades.css` |
 | `privacy.html` | Privacy note |
 | `send.php` | Emails enquiries from both forms to hello@digitalizeme.co.za. It needs PHP hosting, so it works on cPanel but not on GitHub Pages, where visitors are offered email or WhatsApp instead |

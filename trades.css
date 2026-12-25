@@ -6,6 +6,7 @@ a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid curre
 .top{background:#081223;color:#fff;--mark:#7CCBFF}
 .top header{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:22px}
 .top header svg{display:block;width:210px;height:32px}.top header>a:last-child{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 18px;border-radius:12px;background:#ffffff1f;font-weight:600;text-decoration:none}.back:hover{background:#ffffff38}
 .hero{display:grid;gap:40px 64px;align-items:center;padding-block:clamp(28px,5vw,64px) clamp(56px,7vw,96px)}
 h1{font-size:clamp(42px,6vw,76px)}.hero p{font-size:20px;line-height:1.5;margin-top:22px;max-width:31em}
 .hero .art{display:block;width:100%;max-width:400px;border-radius:28px}
