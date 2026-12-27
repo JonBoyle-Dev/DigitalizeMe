@@ -17,8 +17,8 @@
 
   addEventListener('click', e => {
     const to = e.target.closest?.('a[href]')?.href || '';
-    if (to.startsWith('https://wa.me/27730387838')) countAction('whatsapp');
-    else if (to.startsWith('tel:+27730387838')) countAction('call');
+    if (to.startsWith('https://wa.me/27786115281')) countAction('whatsapp');
+    else if (to.startsWith('tel:+27786115281')) countAction('call');
     else if (to.startsWith('mailto:hello@digitalizeme.co.za')) countAction('email');
   });
 })();

@@ -74,8 +74,8 @@ In `index.html`:
 | Maximum number of custom requests | `MAXASK` in the script |
 | Sample businesses | `trades` in the script |
 | Site colours | `--dark`, `--accent`, `--strong` and `--pale` in the `:root` line |
-| WhatsApp number | `WHATSAPP` in the script, and `wa.me/27730387838` in the links |
-| Phone number shown on the site | `073 038 7838` and `tel:+27730387838`, also in the trade pages |
+| WhatsApp number | `WHATSAPP` in the script, and `wa.me/27786115281` in the links |
+| Phone number shown on the site | `078 611 5281` and `tel:+27786115281`, also in the trade pages |
 | Email address | `hello@digitalizeme.co.za` |
 
 ## How enquiries arrive
